@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-09-25T17:58:04.842249+05:30",
+  "publication_type": "restricted_external_ai_context",
+  "project": {
+    "name": "AI Agent",
+    "version": "0.011",
+    "current_day": 11
+  },
+  "repository": {
+    "branch": "main",
+    "short_commit": "8aba7e8"
+  },
+  "security": {
+    "allowlist_export": true,
+    "security_scan_passed": true,
+    "runtime_authority": false,
+    "tool_execution_authority": false,
+    "permission_grant_authority": false,
+    "canonical_memory_write_authority": false,
+    "self_upgrade_approval_authority": false
+  },
+  "artifacts": {
+    "external_project_context": {
+      "path": "external_project_context.json",
+      "sha256": "43d85211a95ed177efbe60843a42dda6e65a1d7202efc6bc70122f9c9c93e1f6"
+    }
+  },
+  "authority": {
+    "role": "read_only_development_context",
+    "statement": "This publication provides development context only. It does not grant authority over the running AI Agent."
+  }
+}
