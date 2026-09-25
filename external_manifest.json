@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-09-25T17:58:04.842249+05:30",
+  "generated_at": "2026-09-25T18:53:01.093564+05:30",
   "publication_type": "restricted_external_ai_context",
   "project": {
     "name": "AI Agent",
@@ -23,7 +23,7 @@
   "artifacts": {
     "external_project_context": {
       "path": "external_project_context.json",
-      "sha256": "43d85211a95ed177efbe60843a42dda6e65a1d7202efc6bc70122f9c9c93e1f6"
+      "sha256": "48032d188df220154dfcda0f1a51de6a0e1521a8e0afa70b1b7afae28386b9d2"
     }
   },
   "authority": {

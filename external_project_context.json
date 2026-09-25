@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-09-25T17:58:04.778427+05:30",
+  "generated_at": "2026-09-25T18:53:01.040100+05:30",
   "purpose": "Restricted development context for authorized external AI systems.",
   "security_boundary": {
     "control_authority": false,
@@ -108,8 +108,8 @@
   },
   "source_interfaces": {
     "statistics": {
-      "python_files": 85,
-      "top_level_functions": 259,
+      "python_files": 83,
+      "top_level_functions": 248,
       "classes": 0,
       "parse_failures": 0
     },
@@ -569,29 +569,6 @@
           {
             "name": "save_ai_context",
             "signature": "save_ai_context(recent_event_limit=20)"
-          }
-        ],
-        "classes": []
-      },
-      {
-        "path": "knowledge/context_exporter.py",
-        "parse_success": true,
-        "functions": [
-          {
-            "name": "format_list",
-            "signature": "format_list(items)"
-          },
-          {
-            "name": "format_tools",
-            "signature": "format_tools(tools)"
-          },
-          {
-            "name": "format_events",
-            "signature": "format_events(events)"
-          },
-          {
-            "name": "export_project_context",
-            "signature": "export_project_context()"
           }
         ],
         "classes": []
@@ -1373,17 +1350,6 @@
         "classes": []
       },
       {
-        "path": "skills/installed/permission_test_skill/skill.py",
-        "parse_success": true,
-        "functions": [
-          {
-            "name": "run",
-            "signature": "run()"
-          }
-        ],
-        "classes": []
-      },
-      {
         "path": "skills/runtime_manager.py",
         "parse_success": true,
         "functions": [
@@ -1487,30 +1453,6 @@
           {
             "name": "discover_workspace_skills",
             "signature": "discover_workspace_skills()"
-          },
-          {
-            "name": "initialize_skill_system",
-            "signature": "initialize_skill_system()"
-          },
-          {
-            "name": "load_manifest",
-            "signature": "load_manifest(skill_directory)"
-          },
-          {
-            "name": "validate_manifest",
-            "signature": "validate_manifest(manifest)"
-          },
-          {
-            "name": "inspect_skill",
-            "signature": "inspect_skill(skill_directory)"
-          },
-          {
-            "name": "discover_workspace_skills",
-            "signature": "discover_workspace_skills()"
-          },
-          {
-            "name": "register_skill",
-            "signature": "register_skill(skill_directory)"
           }
         ],
         "classes": []
@@ -1723,15 +1665,15 @@
   },
   "development": {
     "summary": {
-      "events": 17,
-      "decisions": 2,
+      "events": 19,
+      "decisions": 3,
       "bugs": 0,
-      "tests": 3,
+      "tests": 5,
       "research_sources": 7,
       "skills": 2,
-      "capabilities": 1,
+      "capabilities": 2,
       "upgrades": 0,
-      "relationships": 9
+      "relationships": 11
     },
     "decisions": [
       {
@@ -1754,6 +1696,17 @@
         "decision": "Build the AI Agent as an independent platform with modular device agents, skills, memory, orchestration and controlled self-upgrading. External frameworks may be integrated or adapted without becoming the permanent source of truth.",
         "reason": "The agent must continue functioning if individual AI providers, subscriptions, frameworks or external services change.",
         "alternatives": "[\"Build directly on one external agent framework\", \"Depend on one hosted AI provider\", \"Implement every subsystem from scratch\"]",
+        "status": "accepted"
+      },
+      {
+        "id": 3,
+        "timestamp": "2026-09-25T18:38:18.066286+05:30",
+        "day": 11,
+        "version": "0.011",
+        "title": "Canonical knowledge authority",
+        "decision": "Use SQLite as the structured canonical knowledge layer while retaining JSONL as an append-only audit history.",
+        "reason": "The project needs complete point-to-point traceability without depending on AI conversation memory.",
+        "alternatives": "[\"JSON files only\", \"Conversation memory\"]",
         "status": "accepted"
       }
     ],
@@ -1791,6 +1744,30 @@
         "component": "skill_system",
         "test_name": "Skill test: browser_skill 1.0.0",
         "command": "Controlled test runner for browser_skill",
+        "expected_result": "Skill passes validation, security inspection and controlled execution test.",
+        "actual_result": "passed",
+        "status": "passed"
+      },
+      {
+        "id": 4,
+        "timestamp": "2026-09-25T18:38:18.148043+05:30",
+        "day": 11,
+        "version": "0.011",
+        "component": "canonical_recorder",
+        "test_name": "Canonical recorder integration test",
+        "command": "python test_canonical_recorder.py",
+        "expected_result": "Decision, capability, test and relationships are stored successfully.",
+        "actual_result": "passed",
+        "status": "passed"
+      },
+      {
+        "id": 5,
+        "timestamp": "2026-09-25T18:40:38.986900+05:30",
+        "day": 11,
+        "version": "0.011",
+        "component": "skill_system",
+        "test_name": "Skill test: hello_skill 1.0.0",
+        "command": "Controlled test runner for hello_skill",
         "expected_result": "Skill passes validation, security inspection and controlled execution test.",
         "actual_result": "passed",
         "status": "passed"
@@ -1906,6 +1883,12 @@
       "description": "Persist and query structured project knowledge across development sessions.",
       "component": "knowledge",
       "status": "available"
+    },
+    {
+      "name": "skill:hello_skill",
+      "description": "A harmless test skill used to verify the AI Agent skill architecture.",
+      "component": "skill_system",
+      "status": "registered"
     }
   ]
 }
