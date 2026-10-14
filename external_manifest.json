@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-10-07T19:09:08.677264+05:30",
+  "generated_at": "2026-10-14T19:04:44.622530+05:30",
   "publication_type": "restricted_external_ai_context",
   "project": {
     "name": "AI Agent",
-    "version": "0.012",
-    "current_day": 12
+    "version": "0.013",
+    "current_day": 13
   },
   "repository": {
     "branch": "main",
-    "short_commit": "c5d5e8e"
+    "short_commit": "a26f824"
   },
   "security": {
     "allowlist_export": true,
@@ -23,7 +23,7 @@
   "artifacts": {
     "external_project_context": {
       "path": "external_project_context.json",
-      "sha256": "a9db7709ab6ca4f044b591704f272803cc9a206fd390299f3bfa4cfdef0e2bf7"
+      "sha256": "ef08c73161345767235f274ce00a0b7d6b0b805f474ab42bef30e7c4d3e2a47a"
     }
   },
   "authority": {

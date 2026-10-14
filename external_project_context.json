@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-10-07T19:09:08.361800+05:30",
+  "generated_at": "2026-10-14T19:04:44.477418+05:30",
   "purpose": "Restricted development context for authorized external AI systems.",
   "security_boundary": {
     "control_authority": false,
@@ -11,13 +11,13 @@
   },
   "project": {
     "name": "AI Agent",
-    "version": "0.012",
-    "current_day": 12,
+    "version": "0.013",
+    "current_day": 13,
     "status": "completed"
   },
   "repository": {
     "branch": "main",
-    "short_commit": "c5d5e8e"
+    "short_commit": "a26f824"
   },
   "architecture": {
     "agents": [
@@ -109,9 +109,9 @@
   },
   "source_interfaces": {
     "statistics": {
-      "python_files": 190,
-      "top_level_functions": 603,
-      "classes": 17,
+      "python_files": 236,
+      "top_level_functions": 779,
+      "classes": 60,
       "parse_failures": 0
     },
     "modules": [
@@ -187,6 +187,14 @@
             "signature": "get_words(name)"
           },
           {
+            "name": "discover_shortcut_applications",
+            "signature": "discover_shortcut_applications()"
+          },
+          {
+            "name": "discover_packaged_applications",
+            "signature": "discover_packaged_applications()"
+          },
+          {
             "name": "discover_applications",
             "signature": "discover_applications()"
           },
@@ -197,6 +205,10 @@
           {
             "name": "get_application_index",
             "signature": "get_application_index()"
+          },
+          {
+            "name": "refresh_application_index",
+            "signature": "refresh_application_index()"
           },
           {
             "name": "make_acronym",
@@ -255,6 +267,18 @@
         "parse_success": true,
         "functions": [
           {
+            "name": "build_tool_catalog_text",
+            "signature": "build_tool_catalog_text()"
+          },
+          {
+            "name": "build_planner_prompt",
+            "signature": "build_planner_prompt(command)"
+          },
+          {
+            "name": "parse_llm_plan",
+            "signature": "parse_llm_plan(response)"
+          },
+          {
             "name": "understand_command",
             "signature": "understand_command(command)"
           }
@@ -268,6 +292,10 @@
           {
             "name": "validate_plan",
             "signature": "validate_plan(plan)"
+          },
+          {
+            "name": "classify_plan",
+            "signature": "classify_plan(plan)"
           }
         ],
         "classes": []
@@ -311,9 +339,630 @@
         "classes": []
       },
       {
-        "path": ".kilo/worktrees/honeysuckle-sputter/dev.py",
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/__init__.py",
         "parse_success": true,
         "functions": [],
+        "classes": []
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/action_gate.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "DesktopActionGate",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self)"
+              },
+              {
+                "name": "_validate_semantic_target",
+                "signature": "_validate_semantic_target(self, target)"
+              },
+              {
+                "name": "_validate_set_value_target",
+                "signature": "_validate_set_value_target(self, target)"
+              },
+              {
+                "name": "validate_request",
+                "signature": "validate_request(self, request)"
+              },
+              {
+                "name": "_apply_semantic_execution",
+                "signature": "_apply_semantic_execution(self, result, execution)"
+              },
+              {
+                "name": "execute",
+                "signature": "execute(self, request)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/confirmation_authority.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "ConfirmationToken",
+            "methods": []
+          },
+          {
+            "name": "ConfirmationAuthority",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, ttl_seconds=30.0)"
+              },
+              {
+                "name": "_request_digest",
+                "signature": "_request_digest(self, request)"
+              },
+              {
+                "name": "issue",
+                "signature": "issue(self, request)"
+              },
+              {
+                "name": "consume",
+                "signature": "consume(self, token, request)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/consequence_policy.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "make_policy_result",
+            "signature": "make_policy_result(decision, reason, consequence, rule_id=None)"
+          }
+        ],
+        "classes": [
+          {
+            "name": "PolicyDecision",
+            "methods": []
+          },
+          {
+            "name": "PolicyResult",
+            "methods": [
+              {
+                "name": "may_execute",
+                "signature": "may_execute(self)"
+              }
+            ]
+          },
+          {
+            "name": "ConsequencePolicy",
+            "methods": [
+              {
+                "name": "evaluate",
+                "signature": "evaluate(self, request)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/desktop_execution_gate.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "DesktopExecutionGate",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, confirmation_authority=None)"
+              },
+              {
+                "name": "confirmation_authority",
+                "signature": "confirmation_authority(self)"
+              },
+              {
+                "name": "execute",
+                "signature": "execute(self, request, confirmation_token=None)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/input_controller.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "InputController",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, key_delay=0.02)"
+              },
+              {
+                "name": "_verify_foreground",
+                "signature": "_verify_foreground(self, expected_handle)"
+              },
+              {
+                "name": "type_text",
+                "signature": "type_text(self, expected_handle, text)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/ollama_vision_provider.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "OllamaVisionProvider",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, model='qwen3-vl:2b')"
+              },
+              {
+                "name": "is_available",
+                "signature": "is_available(self)"
+              },
+              {
+                "name": "_build_prompt",
+                "signature": "_build_prompt(self, query)"
+              },
+              {
+                "name": "find_targets",
+                "signature": "find_targets(self, image_path, query)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/perception.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "analyze_window_capabilities",
+            "signature": "analyze_window_capabilities(window)"
+          },
+          {
+            "name": "print_capability_analysis",
+            "signature": "print_capability_analysis(analysis)"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/policy_gate.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "DesktopPolicyGate",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, confirmation_authority=None)"
+              },
+              {
+                "name": "authorize",
+                "signature": "authorize(self, request, confirmation_token=None)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/semantic_controller.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "normalize_text",
+            "signature": "normalize_text(value)"
+          }
+        ],
+        "classes": [
+          {
+            "name": "SemanticController",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, reacquire_delay=0.25)"
+              },
+              {
+                "name": "resolve_unique_window",
+                "signature": "resolve_unique_window(self, query)"
+              },
+              {
+                "name": "_connect_window",
+                "signature": "_connect_window(self, handle)"
+              },
+              {
+                "name": "inspect_semantic_targets",
+                "signature": "inspect_semantic_targets(self, window_handle)"
+              },
+              {
+                "name": "resolve_unique_target",
+                "signature": "resolve_unique_target(self, window_handle, role=None, name=None, exact_name=False, current_value=None, automation_id=None, class_name=None, required_capability=None, selected=None)"
+              },
+              {
+                "name": "_control_matches_descriptor",
+                "signature": "_control_matches_descriptor(self, control, descriptor, expected_value)"
+              },
+              {
+                "name": "_reacquire_target_for_execution",
+                "signature": "_reacquire_target_for_execution(self, window_handle, descriptor, expected_value)"
+              },
+              {
+                "name": "_read_live_toggle_state",
+                "signature": "_read_live_toggle_state(self, control)"
+              },
+              {
+                "name": "_read_live_selected_state",
+                "signature": "_read_live_selected_state(self, control)"
+              },
+              {
+                "name": "set_value",
+                "signature": "set_value(self, window_handle, target, expected_before, new_value)"
+              },
+              {
+                "name": "select",
+                "signature": "select(self, window_handle, target, expected_selected)"
+              },
+              {
+                "name": "toggle",
+                "signature": "toggle(self, window_handle, target, expected_state, requested_state)"
+              },
+              {
+                "name": "inspect_documents",
+                "signature": "inspect_documents(self, handle)"
+              },
+              {
+                "name": "resolve_unique_document",
+                "signature": "resolve_unique_document(self, handle, expected_text=None)"
+              },
+              {
+                "name": "_reacquire_document_for_execution",
+                "signature": "_reacquire_document_for_execution(self, window_handle, expected_before)"
+              },
+              {
+                "name": "set_document_text",
+                "signature": "set_document_text(self, window_handle, expected_before, new_text)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/semantic_target_resolver.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "normalize_semantic_text",
+            "signature": "normalize_semantic_text(value)"
+          }
+        ],
+        "classes": [
+          {
+            "name": "SemanticTargetResolver",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, max_controls=500)"
+              },
+              {
+                "name": "_connect_window",
+                "signature": "_connect_window(self, window_handle)"
+              },
+              {
+                "name": "_safe_attribute",
+                "signature": "_safe_attribute(self, control, attribute, default=None)"
+              },
+              {
+                "name": "_control_name",
+                "signature": "_control_name(self, control)"
+              },
+              {
+                "name": "_handle",
+                "signature": "_handle(self, control)"
+              },
+              {
+                "name": "_supports_pattern",
+                "signature": "_supports_pattern(self, control, attribute)"
+              },
+              {
+                "name": "_read_selection_state",
+                "signature": "_read_selection_state(self, control, supports_selection_item)"
+              },
+              {
+                "name": "_read_toggle_state",
+                "signature": "_read_toggle_state(self, control, supports_toggle)"
+              },
+              {
+                "name": "_build_target_descriptor",
+                "signature": "_build_target_descriptor(self, window_handle, index, control)"
+              },
+              {
+                "name": "inspect_targets",
+                "signature": "inspect_targets(self, window_handle)"
+              },
+              {
+                "name": "find_targets",
+                "signature": "find_targets(self, window_handle, role=None, name=None, exact_name=False, current_value=None, automation_id=None, class_name=None, required_capability=None, selected=None, toggle_state=None)"
+              },
+              {
+                "name": "resolve_unique_target",
+                "signature": "resolve_unique_target(self, window_handle, role=None, name=None, exact_name=False, current_value=None, automation_id=None, class_name=None, required_capability=None, selected=None, toggle_state=None)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/ui_inspector.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "inspect_window_controls",
+            "signature": "inspect_window_controls(handle, max_controls=200)"
+          },
+          {
+            "name": "summarize_control_types",
+            "signature": "summarize_control_types(inspection)"
+          },
+          {
+            "name": "has_interactive_controls",
+            "signature": "has_interactive_controls(inspection)"
+          },
+          {
+            "name": "print_inspection",
+            "signature": "print_inspection(inspection)"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/ui_target.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "validate_target",
+            "signature": "validate_target(target)"
+          },
+          {
+            "name": "target_center",
+            "signature": "target_center(target)"
+          },
+          {
+            "name": "target_to_dict",
+            "signature": "target_to_dict(target)"
+          }
+        ],
+        "classes": [
+          {
+            "name": "UITarget",
+            "methods": []
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/user_confirmation.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "UserConfirmationBoundary",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, authority)"
+              },
+              {
+                "name": "process_user_decision",
+                "signature": "process_user_decision(self, request, approved)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/vision_manager.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "VisionManager",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self)"
+              },
+              {
+                "name": "register_provider",
+                "signature": "register_provider(self, provider)"
+              },
+              {
+                "name": "unregister_provider",
+                "signature": "unregister_provider(self, provider_name)"
+              },
+              {
+                "name": "get_provider",
+                "signature": "get_provider(self, provider_name)"
+              },
+              {
+                "name": "list_providers",
+                "signature": "list_providers(self)"
+              },
+              {
+                "name": "select_provider",
+                "signature": "select_provider(self, preferred=None)"
+              },
+              {
+                "name": "_normalize_target",
+                "signature": "_normalize_target(self, raw_target, provider_name)"
+              },
+              {
+                "name": "find_targets",
+                "signature": "find_targets(self, image_path, query, preferred_provider=None)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/vision_provider.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "VisionProvider",
+            "methods": [
+              {
+                "name": "get_info",
+                "signature": "get_info(self)"
+              },
+              {
+                "name": "is_available",
+                "signature": "is_available(self)"
+              },
+              {
+                "name": "find_targets",
+                "signature": "find_targets(self, image_path, query)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/visual_observer.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "observe_window",
+            "signature": "observe_window(window, output_path)"
+          },
+          {
+            "name": "summarize_observation",
+            "signature": "summarize_observation(observation)"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/visual_perception.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "get_window_bounds",
+            "signature": "get_window_bounds(handle)"
+          },
+          {
+            "name": "analyze_image",
+            "signature": "analyze_image(output_path)"
+          },
+          {
+            "name": "capture_with_print_window",
+            "signature": "capture_with_print_window(handle, output_path)"
+          },
+          {
+            "name": "capture_with_screen_region",
+            "signature": "capture_with_screen_region(handle, output_path)"
+          },
+          {
+            "name": "capture_window",
+            "signature": "capture_window(handle, output_path)"
+          },
+          {
+            "name": "capture_prepared_window",
+            "signature": "capture_prepared_window(window, output_path)"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/window_controller.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "window_exists",
+            "signature": "window_exists(handle)"
+          },
+          {
+            "name": "get_window_process_id",
+            "signature": "get_window_process_id(handle)"
+          },
+          {
+            "name": "get_foreground_window",
+            "signature": "get_foreground_window()"
+          },
+          {
+            "name": "is_minimized",
+            "signature": "is_minimized(handle)"
+          },
+          {
+            "name": "restore_window",
+            "signature": "restore_window(handle)"
+          },
+          {
+            "name": "bring_to_foreground",
+            "signature": "bring_to_foreground(handle, wait_seconds=0.5)"
+          },
+          {
+            "name": "prepare_window_for_visual_capture",
+            "signature": "prepare_window_for_visual_capture(window)"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/desktop/window_manager.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "get_uia_windows",
+            "signature": "get_uia_windows()"
+          },
+          {
+            "name": "get_win32_windows",
+            "signature": "get_win32_windows()"
+          },
+          {
+            "name": "get_all_windows",
+            "signature": "get_all_windows()"
+          },
+          {
+            "name": "find_windows",
+            "signature": "find_windows(query, include_hidden=True)"
+          },
+          {
+            "name": "find_windows_by_process",
+            "signature": "find_windows_by_process(process_id)"
+          },
+          {
+            "name": "print_window",
+            "signature": "print_window(window, index=None)"
+          },
+          {
+            "name": "print_visible_windows",
+            "signature": "print_visible_windows()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/dev.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
         "classes": []
       },
       {
@@ -610,6 +1259,93 @@
         "classes": []
       },
       {
+        "path": ".kilo/worktrees/honeysuckle-sputter/knowledge/development_finalizer.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "_print_header",
+            "signature": "_print_header(dry_run)"
+          },
+          {
+            "name": "_run_command",
+            "signature": "_run_command(arguments, cwd, timeout=120)"
+          },
+          {
+            "name": "_parse_status_path",
+            "signature": "_parse_status_path(status_line)"
+          },
+          {
+            "name": "_normalize_repository_path",
+            "signature": "_normalize_repository_path(path)"
+          },
+          {
+            "name": "_contains_blocked_content",
+            "signature": "_contains_blocked_content(path)"
+          },
+          {
+            "name": "_classify_path",
+            "signature": "_classify_path(path)"
+          },
+          {
+            "name": "_get_tracked_changes",
+            "signature": "_get_tracked_changes()"
+          },
+          {
+            "name": "_get_untracked_files",
+            "signature": "_get_untracked_files()"
+          },
+          {
+            "name": "classify_repository_changes",
+            "signature": "classify_repository_changes()"
+          },
+          {
+            "name": "_compile_project",
+            "signature": "_compile_project()"
+          },
+          {
+            "name": "_check_dependencies",
+            "signature": "_check_dependencies()"
+          },
+          {
+            "name": "_increment_patch_version",
+            "signature": "_increment_patch_version(version)"
+          },
+          {
+            "name": "_verify_core_repository",
+            "signature": "_verify_core_repository()"
+          },
+          {
+            "name": "_verify_context_repository",
+            "signature": "_verify_context_repository()"
+          },
+          {
+            "name": "_refresh_knowledge_pipeline",
+            "signature": "_refresh_knowledge_pipeline()"
+          },
+          {
+            "name": "_verify_staged_core_files",
+            "signature": "_verify_staged_core_files(expected_paths)"
+          },
+          {
+            "name": "_get_context_changed_paths",
+            "signature": "_get_context_changed_paths()"
+          },
+          {
+            "name": "_commit_context_repository",
+            "signature": "_commit_context_repository(version)"
+          },
+          {
+            "name": "_verify_final_state",
+            "signature": "_verify_final_state()"
+          },
+          {
+            "name": "finalize_development",
+            "signature": "finalize_development(dry_run=False)"
+          }
+        ],
+        "classes": []
+      },
+      {
         "path": ".kilo/worktrees/honeysuckle-sputter/knowledge/development_manager.py",
         "parse_success": true,
         "functions": [
@@ -771,6 +1507,58 @@
           }
         ],
         "classes": []
+      },
+      {
+        "path": ".kilo/worktrees/honeysuckle-sputter/knowledge/git_writer.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "_resolve_repository_root",
+            "signature": "_resolve_repository_root(repository_root=None)"
+          },
+          {
+            "name": "_run_git",
+            "signature": "_run_git(arguments, repository_root=None)"
+          },
+          {
+            "name": "_normalize_relative_path",
+            "signature": "_normalize_relative_path(path, repository_root=None)"
+          },
+          {
+            "name": "get_branch",
+            "signature": "get_branch(repository_root=None)"
+          },
+          {
+            "name": "get_tracking_status",
+            "signature": "get_tracking_status(repository_root=None)"
+          },
+          {
+            "name": "get_changed_files",
+            "signature": "get_changed_files(repository_root=None)"
+          },
+          {
+            "name": "stage_paths",
+            "signature": "stage_paths(paths, repository_root=None)"
+          },
+          {
+            "name": "get_staged_files",
+            "signature": "get_staged_files(repository_root=None)"
+          },
+          {
+            "name": "commit",
+            "signature": "commit(message, repository_root=None)"
+          },
+          {
+            "name": "push_current_branch",
+            "signature": "push_current_branch(repository_root=None)"
+          }
+        ],
+        "classes": [
+          {
+            "name": "GitWriteError",
+            "methods": []
+          }
+        ]
       },
       {
         "path": ".kilo/worktrees/honeysuckle-sputter/knowledge/knowledge_controller.py",
@@ -1145,7 +1933,20 @@
       {
         "path": ".kilo/worktrees/honeysuckle-sputter/main.py",
         "parse_success": true,
-        "functions": [],
+        "functions": [
+          {
+            "name": "handle_clarification",
+            "signature": "handle_clarification(plan)"
+          },
+          {
+            "name": "handle_unsupported",
+            "signature": "handle_unsupported(plan)"
+          },
+          {
+            "name": "run_agent",
+            "signature": "run_agent()"
+          }
+        ],
         "classes": []
       },
       {
@@ -1708,12 +2509,12 @@
             "signature": "resolve_website(target)"
           },
           {
-            "name": "resolve_application",
-            "signature": "resolve_application(target)"
+            "name": "launch_application",
+            "signature": "launch_application(launch_type, launch_target)"
           },
           {
-            "name": "launch_application",
-            "signature": "launch_application(path)"
+            "name": "resolve_application",
+            "signature": "resolve_application(target)"
           }
         ],
         "classes": []
@@ -1722,6 +2523,14 @@
         "path": ".kilo/worktrees/honeysuckle-sputter/tools/tool_registry.py",
         "parse_success": true,
         "functions": [
+          {
+            "name": "get_tool_metadata",
+            "signature": "get_tool_metadata(tool_name)"
+          },
+          {
+            "name": "get_planner_tool_catalog",
+            "signature": "get_planner_tool_catalog()"
+          },
           {
             "name": "execute_tool",
             "signature": "execute_tool(tool_name, arguments=None)"
@@ -2572,6 +3381,946 @@
         "path": "dev.py",
         "parse_success": true,
         "functions": [
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/__init__.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": []
+      },
+      {
+        "path": "execution/condition_evaluator.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "ConditionResult",
+            "methods": []
+          },
+          {
+            "name": "ConditionSetResult",
+            "methods": []
+          },
+          {
+            "name": "ConditionEvaluator",
+            "methods": [
+              {
+                "name": "evaluate_condition",
+                "signature": "evaluate_condition(self, condition, state)"
+              },
+              {
+                "name": "evaluate_all",
+                "signature": "evaluate_all(self, conditions, state)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/execution_history.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "_normalize_key",
+            "signature": "_normalize_key(key)"
+          },
+          {
+            "name": "_is_sensitive_key",
+            "signature": "_is_sensitive_key(key)"
+          },
+          {
+            "name": "sanitize_for_history",
+            "signature": "sanitize_for_history(value)"
+          },
+          {
+            "name": "generate_event_id",
+            "signature": "generate_event_id()"
+          },
+          {
+            "name": "utc_timestamp",
+            "signature": "utc_timestamp()"
+          }
+        ],
+        "classes": [
+          {
+            "name": "ExecutionEvent",
+            "methods": [
+              {
+                "name": "__post_init__",
+                "signature": "__post_init__(self)"
+              },
+              {
+                "name": "to_dict",
+                "signature": "to_dict(self)"
+              }
+            ]
+          },
+          {
+            "name": "ExecutionHistory",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self)"
+              },
+              {
+                "name": "record",
+                "signature": "record(self, event)"
+              },
+              {
+                "name": "all_events",
+                "signature": "all_events(self)"
+              },
+              {
+                "name": "events_for_task",
+                "signature": "events_for_task(self, task_id)"
+              },
+              {
+                "name": "events_for_step",
+                "signature": "events_for_step(self, step_id)"
+              },
+              {
+                "name": "count",
+                "signature": "count(self)"
+              },
+              {
+                "name": "clear",
+                "signature": "clear(self)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/execution_router.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "RouteResult",
+            "methods": []
+          },
+          {
+            "name": "ExecutionRouter",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self)"
+              },
+              {
+                "name": "register_backend",
+                "signature": "register_backend(self, agent, backend)"
+              },
+              {
+                "name": "has_backend",
+                "signature": "has_backend(self, agent)"
+              },
+              {
+                "name": "route",
+                "signature": "route(self, agent, action, arguments)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/failure_analyzer.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "FailureCategory",
+            "methods": []
+          },
+          {
+            "name": "RecoveryDisposition",
+            "methods": []
+          },
+          {
+            "name": "FailureAnalysis",
+            "methods": [
+              {
+                "name": "to_dict",
+                "signature": "to_dict(self)"
+              }
+            ]
+          },
+          {
+            "name": "FailureAnalyzer",
+            "methods": [
+              {
+                "name": "analyze",
+                "signature": "analyze(self, report)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/failure_report.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "FailureReport",
+            "methods": [
+              {
+                "name": "to_dict",
+                "signature": "to_dict(self)"
+              }
+            ]
+          },
+          {
+            "name": "FailureReportBuilder",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, max_evidence_events=DEFAULT_MAX_EVIDENCE_EVENTS)"
+              },
+              {
+                "name": "_find_task_failure",
+                "signature": "_find_task_failure(self, events)"
+              },
+              {
+                "name": "_find_step_failure",
+                "signature": "_find_step_failure(self, events, failed_step_id)"
+              },
+              {
+                "name": "_find_specific_failure",
+                "signature": "_find_specific_failure(self, events, failed_step_id)"
+              },
+              {
+                "name": "_bounded_evidence",
+                "signature": "_bounded_evidence(self, events)"
+              },
+              {
+                "name": "build",
+                "signature": "build(self, history, task_id)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/recovery_pipeline.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "RecoveryPipelineResult",
+            "methods": []
+          },
+          {
+            "name": "RecoveryPipeline",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self)"
+              },
+              {
+                "name": "prepare",
+                "signature": "prepare(self, history, task_id)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/recovery_planning_request.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "generate_request_id",
+            "signature": "generate_request_id()"
+          },
+          {
+            "name": "utc_timestamp",
+            "signature": "utc_timestamp()"
+          }
+        ],
+        "classes": [
+          {
+            "name": "RecoveryPlanningRequest",
+            "methods": [
+              {
+                "name": "__post_init__",
+                "signature": "__post_init__(self)"
+              },
+              {
+                "name": "to_dict",
+                "signature": "to_dict(self)"
+              }
+            ]
+          },
+          {
+            "name": "RecoveryPlanningRequestBuilder",
+            "methods": [
+              {
+                "name": "build",
+                "signature": "build(self, proposal, analysis)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/recovery_proposal.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "generate_proposal_id",
+            "signature": "generate_proposal_id()"
+          }
+        ],
+        "classes": [
+          {
+            "name": "RecoveryProposalType",
+            "methods": []
+          },
+          {
+            "name": "RecoveryProposal",
+            "methods": [
+              {
+                "name": "__post_init__",
+                "signature": "__post_init__(self)"
+              },
+              {
+                "name": "to_dict",
+                "signature": "to_dict(self)"
+              }
+            ]
+          },
+          {
+            "name": "RecoveryProposalBuilder",
+            "methods": [
+              {
+                "name": "build",
+                "signature": "build(self, analysis)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/task.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "generate_task_id",
+            "signature": "generate_task_id()"
+          }
+        ],
+        "classes": [
+          {
+            "name": "Task",
+            "methods": [
+              {
+                "name": "__post_init__",
+                "signature": "__post_init__(self)"
+              },
+              {
+                "name": "add_step",
+                "signature": "add_step(self, step)"
+              },
+              {
+                "name": "mark_running",
+                "signature": "mark_running(self)"
+              },
+              {
+                "name": "mark_waiting_for_user",
+                "signature": "mark_waiting_for_user(self, reason)"
+              },
+              {
+                "name": "resume",
+                "signature": "resume(self)"
+              },
+              {
+                "name": "mark_completed",
+                "signature": "mark_completed(self, result=None)"
+              },
+              {
+                "name": "mark_failed",
+                "signature": "mark_failed(self, error)"
+              },
+              {
+                "name": "get_current_step",
+                "signature": "get_current_step(self)"
+              },
+              {
+                "name": "advance_step",
+                "signature": "advance_step(self)"
+              },
+              {
+                "name": "has_remaining_steps",
+                "signature": "has_remaining_steps(self)"
+              },
+              {
+                "name": "to_dict",
+                "signature": "to_dict(self)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/task_executor.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "StepExecutionResult",
+            "methods": []
+          },
+          {
+            "name": "TaskExecutor",
+            "methods": [
+              {
+                "name": "__init__",
+                "signature": "__init__(self, state_provider=None, execution_router=None, execution_history=None)"
+              },
+              {
+                "name": "execution_history",
+                "signature": "execution_history(self)"
+              },
+              {
+                "name": "_record_event",
+                "signature": "_record_event(self, event_type, task, step=None, details=None)"
+              },
+              {
+                "name": "register_action",
+                "signature": "register_action(self, action, handler)"
+              },
+              {
+                "name": "has_action",
+                "signature": "has_action(self, action)"
+              },
+              {
+                "name": "_get_state",
+                "signature": "_get_state(self)"
+              },
+              {
+                "name": "_evaluate_conditions",
+                "signature": "_evaluate_conditions(self, conditions, phase)"
+              },
+              {
+                "name": "_normalize_raw_result",
+                "signature": "_normalize_raw_result(self, raw_result, source_name)"
+              },
+              {
+                "name": "_execute_local_step",
+                "signature": "_execute_local_step(self, step)"
+              },
+              {
+                "name": "_execute_routed_step",
+                "signature": "_execute_routed_step(self, step)"
+              },
+              {
+                "name": "_execute_step",
+                "signature": "_execute_step(self, step)"
+              },
+              {
+                "name": "execute",
+                "signature": "execute(self, task, approved_step_id=None)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/task_state.py",
+        "parse_success": true,
+        "functions": [],
+        "classes": [
+          {
+            "name": "TaskStatus",
+            "methods": []
+          },
+          {
+            "name": "StepStatus",
+            "methods": []
+          }
+        ]
+      },
+      {
+        "path": "execution/task_step.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "generate_step_id",
+            "signature": "generate_step_id()"
+          }
+        ],
+        "classes": [
+          {
+            "name": "TaskStep",
+            "methods": [
+              {
+                "name": "__post_init__",
+                "signature": "__post_init__(self)"
+              },
+              {
+                "name": "mark_running",
+                "signature": "mark_running(self)"
+              },
+              {
+                "name": "mark_waiting_for_user",
+                "signature": "mark_waiting_for_user(self, reason)"
+              },
+              {
+                "name": "mark_completed",
+                "signature": "mark_completed(self, result=None)"
+              },
+              {
+                "name": "mark_failed",
+                "signature": "mark_failed(self, error, result=None)"
+              },
+              {
+                "name": "mark_skipped",
+                "signature": "mark_skipped(self, reason)"
+              },
+              {
+                "name": "is_terminal",
+                "signature": "is_terminal(self)"
+              },
+              {
+                "name": "to_dict",
+                "signature": "to_dict(self)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "execution/test_confirmation_pause.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "state_provider",
+            "signature": "state_provider()"
+          },
+          {
+            "name": "safe_action",
+            "signature": "safe_action(arguments)"
+          },
+          {
+            "name": "reset",
+            "signature": "reset()"
+          },
+          {
+            "name": "test_pause_and_resume",
+            "signature": "test_pause_and_resume()"
+          },
+          {
+            "name": "test_changed_state_blocks_after_approval",
+            "signature": "test_changed_state_blocks_after_approval()"
+          },
+          {
+            "name": "test_wrong_step_approval_does_not_execute",
+            "signature": "test_wrong_step_approval_does_not_execute()"
+          },
+          {
+            "name": "test_approval_does_not_leak",
+            "signature": "test_approval_does_not_leak()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_execution_history.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "test_basic_event_recording",
+            "signature": "test_basic_event_recording()"
+          },
+          {
+            "name": "test_secret_redaction",
+            "signature": "test_secret_redaction()"
+          },
+          {
+            "name": "test_nested_secret_redaction",
+            "signature": "test_nested_secret_redaction()"
+          },
+          {
+            "name": "test_original_data_not_modified",
+            "signature": "test_original_data_not_modified()"
+          },
+          {
+            "name": "test_history_contains_only_redacted_event",
+            "signature": "test_history_contains_only_redacted_event()"
+          },
+          {
+            "name": "test_task_and_step_queries",
+            "signature": "test_task_and_step_queries()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_execution_router.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "system_backend",
+            "signature": "system_backend(action, arguments)"
+          },
+          {
+            "name": "desktop_backend",
+            "signature": "desktop_backend(action, arguments)"
+          },
+          {
+            "name": "failing_backend",
+            "signature": "failing_backend(action, arguments)"
+          },
+          {
+            "name": "reset_calls",
+            "signature": "reset_calls()"
+          },
+          {
+            "name": "test_system_route",
+            "signature": "test_system_route()"
+          },
+          {
+            "name": "test_desktop_route",
+            "signature": "test_desktop_route()"
+          },
+          {
+            "name": "test_missing_backend_fails_closed",
+            "signature": "test_missing_backend_fails_closed()"
+          },
+          {
+            "name": "test_backend_failure_propagates",
+            "signature": "test_backend_failure_propagates()"
+          },
+          {
+            "name": "test_duplicate_backend_rejected",
+            "signature": "test_duplicate_backend_rejected()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_failure_analyzer.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "make_report",
+            "signature": "make_report(stage, error, agent='desktop', action='set_value')"
+          },
+          {
+            "name": "test_precondition_analysis",
+            "signature": "test_precondition_analysis()"
+          },
+          {
+            "name": "test_postcondition_analysis",
+            "signature": "test_postcondition_analysis()"
+          },
+          {
+            "name": "test_routing_analysis",
+            "signature": "test_routing_analysis()"
+          },
+          {
+            "name": "test_generic_execution_analysis",
+            "signature": "test_generic_execution_analysis()"
+          },
+          {
+            "name": "test_unknown_fails_closed",
+            "signature": "test_unknown_fails_closed()"
+          },
+          {
+            "name": "test_success_report_rejected",
+            "signature": "test_success_report_rejected()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_failure_report.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "state_provider",
+            "signature": "state_provider()"
+          },
+          {
+            "name": "successful_action",
+            "signature": "successful_action(arguments)"
+          },
+          {
+            "name": "failing_action",
+            "signature": "failing_action(arguments)"
+          },
+          {
+            "name": "test_execution_failure_report",
+            "signature": "test_execution_failure_report()"
+          },
+          {
+            "name": "test_precondition_failure_report",
+            "signature": "test_precondition_failure_report()"
+          },
+          {
+            "name": "test_successful_task_is_not_failure",
+            "signature": "test_successful_task_is_not_failure()"
+          },
+          {
+            "name": "test_report_remains_sanitized",
+            "signature": "test_report_remains_sanitized()"
+          },
+          {
+            "name": "test_evidence_is_bounded",
+            "signature": "test_evidence_is_bounded()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_recovery_pipeline.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "failing_action",
+            "signature": "failing_action(arguments)"
+          },
+          {
+            "name": "test_failed_task_remains_failed",
+            "signature": "test_failed_task_remains_failed()"
+          },
+          {
+            "name": "test_recovery_creates_planning_request",
+            "signature": "test_recovery_creates_planning_request()"
+          },
+          {
+            "name": "test_planning_request_is_not_executable",
+            "signature": "test_planning_request_is_not_executable()"
+          },
+          {
+            "name": "test_new_request_has_lineage",
+            "signature": "test_new_request_has_lineage()"
+          },
+          {
+            "name": "test_successful_task_rejected",
+            "signature": "test_successful_task_rejected()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_recovery_proposal.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "make_analysis",
+            "signature": "make_analysis(disposition, category=FailureCategory.EXECUTION)"
+          },
+          {
+            "name": "test_replan_proposal",
+            "signature": "test_replan_proposal()"
+          },
+          {
+            "name": "test_reobserve_proposal",
+            "signature": "test_reobserve_proposal()"
+          },
+          {
+            "name": "test_investigate_proposal",
+            "signature": "test_investigate_proposal()"
+          },
+          {
+            "name": "test_stop_proposal",
+            "signature": "test_stop_proposal()"
+          },
+          {
+            "name": "test_proposal_contains_no_execution_authority",
+            "signature": "test_proposal_contains_no_execution_authority()"
+          },
+          {
+            "name": "test_unique_proposal_ids",
+            "signature": "test_unique_proposal_ids()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_routed_task_executor.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "system_backend",
+            "signature": "system_backend(action, arguments)"
+          },
+          {
+            "name": "desktop_backend",
+            "signature": "desktop_backend(action, arguments)"
+          },
+          {
+            "name": "dangerous_local_fallback",
+            "signature": "dangerous_local_fallback(arguments)"
+          },
+          {
+            "name": "reset_calls",
+            "signature": "reset_calls()"
+          },
+          {
+            "name": "test_multi_backend_task",
+            "signature": "test_multi_backend_task()"
+          },
+          {
+            "name": "test_missing_router_blocks_routed_step",
+            "signature": "test_missing_router_blocks_routed_step()"
+          },
+          {
+            "name": "test_missing_backend_does_not_use_local_fallback",
+            "signature": "test_missing_backend_does_not_use_local_fallback()"
+          },
+          {
+            "name": "test_unknown_agent_stops_later_steps",
+            "signature": "test_unknown_agent_stops_later_steps()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_task_conditions.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "state_provider",
+            "signature": "state_provider()"
+          },
+          {
+            "name": "write_text",
+            "signature": "write_text(arguments)"
+          },
+          {
+            "name": "lying_write_action",
+            "signature": "lying_write_action(arguments)"
+          },
+          {
+            "name": "reset_state",
+            "signature": "reset_state()"
+          },
+          {
+            "name": "test_all_preconditions_pass",
+            "signature": "test_all_preconditions_pass()"
+          },
+          {
+            "name": "test_failed_precondition_blocks_action",
+            "signature": "test_failed_precondition_blocks_action()"
+          },
+          {
+            "name": "test_failed_postcondition_rejects_false_success",
+            "signature": "test_failed_postcondition_rejects_false_success()"
+          },
+          {
+            "name": "test_unknown_condition_fails_closed",
+            "signature": "test_unknown_condition_fails_closed()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_task_execution_history.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "state_provider",
+            "signature": "state_provider()"
+          },
+          {
+            "name": "action_handler",
+            "signature": "action_handler(arguments)"
+          },
+          {
+            "name": "failing_handler",
+            "signature": "failing_handler(arguments)"
+          },
+          {
+            "name": "reset",
+            "signature": "reset()"
+          },
+          {
+            "name": "event_types",
+            "signature": "event_types(history)"
+          },
+          {
+            "name": "test_successful_history",
+            "signature": "test_successful_history()"
+          },
+          {
+            "name": "test_failure_history_stops_task",
+            "signature": "test_failure_history_stops_task()"
+          },
+          {
+            "name": "test_confirmation_history",
+            "signature": "test_confirmation_history()"
+          },
+          {
+            "name": "test_secret_never_appears_in_history",
+            "signature": "test_secret_never_appears_in_history()"
+          },
+          {
+            "name": "test_changed_state_history",
+            "signature": "test_changed_state_history()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_task_executor.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "succeed",
+            "signature": "succeed(arguments)"
+          },
+          {
+            "name": "fail",
+            "signature": "fail(arguments)"
+          },
           {
             "name": "main",
             "signature": "main()"
