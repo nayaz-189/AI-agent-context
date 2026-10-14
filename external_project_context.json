@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-10-14T19:04:44.477418+05:30",
+  "generated_at": "2026-10-14T20:16:37.821814+05:30",
   "purpose": "Restricted development context for authorized external AI systems.",
   "security_boundary": {
     "control_authority": false,
@@ -11,13 +11,13 @@
   },
   "project": {
     "name": "AI Agent",
-    "version": "0.013",
-    "current_day": 13,
+    "version": "0.014",
+    "current_day": 14,
     "status": "completed"
   },
   "repository": {
     "branch": "main",
-    "short_commit": "a26f824"
+    "short_commit": "595649f"
   },
   "architecture": {
     "agents": [
@@ -29,7 +29,7 @@
       {
         "name": "launch_application",
         "description": "Launch an already resolved Windows application.",
-        "risk": "low",
+        "risk": "medium",
         "agent": "system",
         "required_arguments": [
           "launch_target",
@@ -46,14 +46,14 @@
       {
         "name": "open_google",
         "description": "Open Google in the default browser.",
-        "risk": "low",
+        "risk": "medium",
         "agent": "system",
         "required_arguments": []
       },
       {
         "name": "open_website",
         "description": "Open a website using a full URL.",
-        "risk": "low",
+        "risk": "medium",
         "agent": "browser",
         "required_arguments": [
           "url"
@@ -62,14 +62,14 @@
       {
         "name": "open_youtube",
         "description": "Open YouTube in the default browser.",
-        "risk": "low",
+        "risk": "medium",
         "agent": "system",
         "required_arguments": []
       },
       {
         "name": "resolve_application",
         "description": "Find and open an installed Windows application.",
-        "risk": "low",
+        "risk": "medium",
         "agent": "system",
         "required_arguments": [
           "target"
@@ -78,7 +78,7 @@
       {
         "name": "resolve_website",
         "description": "Resolve a website name or description using web search.",
-        "risk": "low",
+        "risk": "medium",
         "agent": "browser",
         "required_arguments": [
           "target"
@@ -109,8 +109,8 @@
   },
   "source_interfaces": {
     "statistics": {
-      "python_files": 236,
-      "top_level_functions": 779,
+      "python_files": 241,
+      "top_level_functions": 834,
       "classes": 60,
       "parse_failures": 0
     },
@@ -2804,6 +2804,29 @@
         ]
       },
       {
+        "path": "desktop/application_observer.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "_process_image",
+            "signature": "_process_image(process_id)"
+          },
+          {
+            "name": "_program_files_directory",
+            "signature": "_program_files_directory()"
+          },
+          {
+            "name": "_is_calculator_image",
+            "signature": "_is_calculator_image(path)"
+          },
+          {
+            "name": "observe_calculator",
+            "signature": "observe_calculator(timeout=5.0, poll_interval=0.1)"
+          }
+        ],
+        "classes": []
+      },
+      {
         "path": "desktop/confirmation_authority.py",
         "parse_success": true,
         "functions": [],
@@ -3352,7 +3375,7 @@
           },
           {
             "name": "get_win32_windows",
-            "signature": "get_win32_windows()"
+            "signature": "get_win32_windows(include_titles=True)"
           },
           {
             "name": "get_all_windows",
@@ -3705,6 +3728,44 @@
             ]
           }
         ]
+      },
+      {
+        "path": "execution/runtime.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "_is_calculator_application",
+            "signature": "_is_calculator_application(application)"
+          },
+          {
+            "name": "_requires_calculator_observation",
+            "signature": "_requires_calculator_observation(tool_name, arguments)"
+          },
+          {
+            "name": "_registered_backend",
+            "signature": "_registered_backend(expected_agent)"
+          },
+          {
+            "name": "execute_plan",
+            "signature": "execute_plan(command, plan, history=None)"
+          },
+          {
+            "name": "execute_command",
+            "signature": "execute_command(command, history=None)"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/smoke_calculator.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
       },
       {
         "path": "execution/task.py",
@@ -4207,6 +4268,188 @@
           {
             "name": "test_unknown_agent_stops_later_steps",
             "signature": "test_unknown_agent_stops_later_steps()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_runtime_integration.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "test_successful_routed_execution",
+            "signature": "test_successful_routed_execution()"
+          },
+          {
+            "name": "test_unknown_tool_rejected",
+            "signature": "test_unknown_tool_rejected()"
+          },
+          {
+            "name": "test_invalid_arguments_rejected",
+            "signature": "test_invalid_arguments_rejected()"
+          },
+          {
+            "name": "test_unregistered_launch_target_rejected",
+            "signature": "test_unregistered_launch_target_rejected()"
+          },
+          {
+            "name": "test_failed_tool_execution",
+            "signature": "test_failed_tool_execution()"
+          },
+          {
+            "name": "test_tool_exception_fails_closed",
+            "signature": "test_tool_exception_fails_closed()"
+          },
+          {
+            "name": "test_failed_real_world_verification",
+            "signature": "test_failed_real_world_verification()"
+          },
+          {
+            "name": "test_observation_exception_fails_closed",
+            "signature": "test_observation_exception_fails_closed()"
+          },
+          {
+            "name": "test_policy_permission_and_confirmation_blocking",
+            "signature": "test_policy_permission_and_confirmation_blocking()"
+          },
+          {
+            "name": "test_technical_gate_blocks_execution",
+            "signature": "test_technical_gate_blocks_execution()"
+          },
+          {
+            "name": "test_planner_cannot_supply_authorization",
+            "signature": "test_planner_cannot_supply_authorization()"
+          },
+          {
+            "name": "test_registry_risk_requires_confirmation",
+            "signature": "test_registry_risk_requires_confirmation()"
+          },
+          {
+            "name": "test_browser_compatibility_and_false_result",
+            "signature": "test_browser_compatibility_and_false_result()"
+          },
+          {
+            "name": "test_generic_calculator_launch_requires_observation",
+            "signature": "test_generic_calculator_launch_requires_observation()"
+          },
+          {
+            "name": "test_window_title_alone_is_not_verification",
+            "signature": "test_window_title_alone_is_not_verification()"
+          },
+          {
+            "name": "test_visible_calculator_observation_and_minimized_rejection",
+            "signature": "test_visible_calculator_observation_and_minimized_rejection()"
+          },
+          {
+            "name": "test_legacy_semantic_policy_is_preserved",
+            "signature": "test_legacy_semantic_policy_is_preserved()"
+          },
+          {
+            "name": "test_main_reports_verification_failure",
+            "signature": "test_main_reports_verification_failure()"
+          },
+          {
+            "name": "test_main_clarification_and_unsupported_compatibility",
+            "signature": "test_main_clarification_and_unsupported_compatibility()"
+          },
+          {
+            "name": "test_direct_launch_cannot_bypass_technical_gate",
+            "signature": "test_direct_launch_cannot_bypass_technical_gate()"
+          },
+          {
+            "name": "main",
+            "signature": "main()"
+          }
+        ],
+        "classes": []
+      },
+      {
+        "path": "execution/test_security_review.py",
+        "parse_success": true,
+        "functions": [
+          {
+            "name": "test_browser_tools_require_confirmation_without_network",
+            "signature": "test_browser_tools_require_confirmation_without_network()"
+          },
+          {
+            "name": "test_discovered_shortcut_is_not_automatic_authorization",
+            "signature": "test_discovered_shortcut_is_not_automatic_authorization()"
+          },
+          {
+            "name": "test_step_id_is_not_security_authorization",
+            "signature": "test_step_id_is_not_security_authorization()"
+          },
+          {
+            "name": "test_forged_confirmation_token_cannot_reach_os",
+            "signature": "test_forged_confirmation_token_cannot_reach_os()"
+          },
+          {
+            "name": "test_agents_revalidate_entire_plan_and_ownership",
+            "signature": "test_agents_revalidate_entire_plan_and_ownership()"
+          },
+          {
+            "name": "test_registry_discovery_error_fails_closed",
+            "signature": "test_registry_discovery_error_fails_closed()"
+          },
+          {
+            "name": "test_router_rejects_contradictory_results",
+            "signature": "test_router_rejects_contradictory_results()"
+          },
+          {
+            "name": "test_local_executor_rejects_contradictory_results",
+            "signature": "test_local_executor_rejects_contradictory_results()"
+          },
+          {
+            "name": "test_runtime_history_redacts_intent_and_argument_values",
+            "signature": "test_runtime_history_redacts_intent_and_argument_values()"
+          },
+          {
+            "name": "test_observer_exception_does_not_leak_into_history_or_errors",
+            "signature": "test_observer_exception_does_not_leak_into_history_or_errors()"
+          },
+          {
+            "name": "test_router_exception_does_not_leak_private_message",
+            "signature": "test_router_exception_does_not_leak_private_message()"
+          },
+          {
+            "name": "test_main_and_parser_do_not_echo_raw_model_content",
+            "signature": "test_main_and_parser_do_not_echo_raw_model_content()"
+          },
+          {
+            "name": "test_llm_ignores_remote_host_and_proxy_environment",
+            "signature": "test_llm_ignores_remote_host_and_proxy_environment()"
+          },
+          {
+            "name": "test_nonlocal_model_rejected_before_client_creation",
+            "signature": "test_nonlocal_model_rejected_before_client_creation()"
+          },
+          {
+            "name": "test_calculator_package_identity_rejects_lookalikes",
+            "signature": "test_calculator_package_identity_rejects_lookalikes()"
+          },
+          {
+            "name": "test_titleless_observation_does_not_read_window_text",
+            "signature": "test_titleless_observation_does_not_read_window_text()"
+          },
+          {
+            "name": "test_observer_requests_titleless_metadata",
+            "signature": "test_observer_requests_titleless_metadata()"
+          },
+          {
+            "name": "test_finalizer_document_exception_is_exact",
+            "signature": "test_finalizer_document_exception_is_exact()"
+          },
+          {
+            "name": "test_finalizer_compiles_execution_directory",
+            "signature": "test_finalizer_compiles_execution_directory()"
+          },
+          {
+            "name": "test_dry_run_never_calls_finalization_mutations",
+            "signature": "test_dry_run_never_calls_finalization_mutations()"
           },
           {
             "name": "main",
@@ -5864,6 +6107,10 @@
             "signature": "open_calculator()"
           },
           {
+            "name": "_open_calculator",
+            "signature": "_open_calculator()"
+          },
+          {
             "name": "open_website",
             "signature": "open_website(url)"
           },
@@ -5874,6 +6121,10 @@
           {
             "name": "launch_application",
             "signature": "launch_application(launch_type, launch_target)"
+          },
+          {
+            "name": "_launch_application",
+            "signature": "_launch_application(launch_type, launch_target)"
           },
           {
             "name": "resolve_application",
@@ -5893,6 +6144,10 @@
           {
             "name": "get_planner_tool_catalog",
             "signature": "get_planner_tool_catalog()"
+          },
+          {
+            "name": "validate_tool_arguments",
+            "signature": "validate_tool_arguments(tool_name, arguments)"
           },
           {
             "name": "execute_tool",
