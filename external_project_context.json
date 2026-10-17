@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "generated_at": "2026-10-16T20:47:44.612251+05:30",
+  "schema_version": "2.0",
+  "generated_at": "2026-10-17T22:07:01.275886+05:30",
   "purpose": "Restricted development context for authorized external AI systems.",
   "security_boundary": {
     "control_authority": false,
@@ -11,4362 +11,1022 @@
   },
   "project": {
     "name": "AI Agent",
-    "version": "0.015",
-    "current_day": 15,
+    "version": "0.016",
+    "current_day": 16,
     "status": "completed"
   },
   "repository": {
     "branch": "main",
-    "short_commit": "8cd2076"
+    "short_commit": "abae60d"
   },
   "architecture": {
-    "agents": [
-      "browser_agent",
-      "router",
-      "system_agent"
-    ],
-    "tools": [
-      {
-        "name": "launch_application",
-        "description": "Launch an already resolved Windows application.",
-        "risk": "medium",
-        "agent": "system",
-        "required_arguments": [
-          "launch_target",
-          "launch_type"
-        ]
-      },
-      {
-        "name": "open_calculator",
-        "description": "Open the Windows Calculator application.",
-        "risk": "low",
-        "agent": "system",
-        "required_arguments": []
-      },
-      {
-        "name": "open_google",
-        "description": "Open Google in the default browser.",
-        "risk": "medium",
-        "agent": "system",
-        "required_arguments": []
-      },
-      {
-        "name": "open_website",
-        "description": "Open a website using a full URL.",
-        "risk": "medium",
-        "agent": "browser",
-        "required_arguments": [
-          "url"
-        ]
-      },
-      {
-        "name": "open_youtube",
-        "description": "Open YouTube in the default browser.",
-        "risk": "medium",
-        "agent": "system",
-        "required_arguments": []
-      },
-      {
-        "name": "resolve_application",
-        "description": "Find and open an installed Windows application.",
-        "risk": "medium",
-        "agent": "system",
-        "required_arguments": [
-          "target"
-        ]
-      },
-      {
-        "name": "resolve_website",
-        "description": "Resolve a website name or description using web search.",
-        "risk": "medium",
-        "agent": "browser",
-        "required_arguments": [
-          "target"
-        ]
-      },
-      {
-        "name": "write_test_introduction",
-        "description": "Prepare the confirmed Notepad AI introduction and confined test export.",
-        "risk": "medium",
-        "agent": "desktop_document",
-        "required_arguments": []
-      }
-    ],
-    "models": [
-      "rafw007/gemma4-e4b-claude-coder:latest",
-      "qwen3:0.6b"
-    ],
-    "providers": [
-      "tavily_search"
-    ],
-    "resolvers": [
-      "website_resolver",
-      "application_resolver"
-    ],
-    "brain_modules": [
-      "application_resolver",
-      "fast_router",
-      "llm",
-      "model_registry",
-      "planner",
-      "validator",
-      "website_cache",
-      "website_resolver"
+    "source_roots": [
+      "agents",
+      "brain",
+      "desktop",
+      "execution",
+      "knowledge",
+      "providers",
+      "skills",
+      "tools"
     ]
   },
   "source_interfaces": {
     "statistics": {
-      "python_files": 141,
-      "top_level_functions": 536,
-      "classes": 50,
-      "parse_failures": 0
+      "python_files": 156
     },
     "modules": [
       {
         "path": "agents/__init__.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "agents/browser_agent.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "can_handle",
-            "signature": "can_handle(plan)"
-          },
-          {
-            "name": "handle",
-            "signature": "handle(plan)"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
+      },
+      {
+        "path": "agents/research_agent.py",
+        "parse_success": true,
+        "function_count": 3,
+        "class_count": 3
       },
       {
         "path": "agents/router.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "route_plan",
-            "signature": "route_plan(plan)"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "agents/system_agent.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "can_handle",
-            "signature": "can_handle(plan)"
-          },
-          {
-            "name": "handle",
-            "signature": "handle(plan)"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "benchmark_models.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "brain/__init__.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "brain/application_resolver.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "normalize_name",
-            "signature": "normalize_name(name)"
-          },
-          {
-            "name": "get_words",
-            "signature": "get_words(name)"
-          },
-          {
-            "name": "discover_shortcut_applications",
-            "signature": "discover_shortcut_applications()"
-          },
-          {
-            "name": "discover_packaged_applications",
-            "signature": "discover_packaged_applications()"
-          },
-          {
-            "name": "discover_applications",
-            "signature": "discover_applications()"
-          },
-          {
-            "name": "build_application_index",
-            "signature": "build_application_index()"
-          },
-          {
-            "name": "get_application_index",
-            "signature": "get_application_index()"
-          },
-          {
-            "name": "refresh_application_index",
-            "signature": "refresh_application_index()"
-          },
-          {
-            "name": "make_acronym",
-            "signature": "make_acronym(name)"
-          },
-          {
-            "name": "generate_aliases",
-            "signature": "generate_aliases(name)"
-          },
-          {
-            "name": "find_application",
-            "signature": "find_application(target)"
-          }
-        ],
-        "classes": []
+        "function_count": 11,
+        "class_count": 0
       },
       {
         "path": "brain/fast_router.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "clean_command",
-            "signature": "clean_command(command)"
-          },
-          {
-            "name": "fast_route",
-            "signature": "fast_route(command)"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "brain/llm.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "ask_llm",
-            "signature": "ask_llm(prompt, model_role='strong')"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "brain/model_registry.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_model",
-            "signature": "get_model(model_role)"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "brain/planner.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "build_tool_catalog_text",
-            "signature": "build_tool_catalog_text()"
-          },
-          {
-            "name": "build_planner_prompt",
-            "signature": "build_planner_prompt(command)"
-          },
-          {
-            "name": "parse_llm_plan",
-            "signature": "parse_llm_plan(response)"
-          },
-          {
-            "name": "understand_command",
-            "signature": "understand_command(command)"
-          }
-        ],
-        "classes": []
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "brain/validator.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "validate_plan",
-            "signature": "validate_plan(plan)"
-          },
-          {
-            "name": "classify_plan",
-            "signature": "classify_plan(plan)"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "brain/website_cache.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "load_cache",
-            "signature": "load_cache()"
-          },
-          {
-            "name": "get_cached_website",
-            "signature": "get_cached_website(target)"
-          },
-          {
-            "name": "save_website",
-            "signature": "save_website(target, url)"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "brain/website_resolver.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "normalize_name",
-            "signature": "normalize_name(text)"
-          },
-          {
-            "name": "get_domain",
-            "signature": "get_domain(url)"
-          },
-          {
-            "name": "resolve_official_website",
-            "signature": "resolve_official_website(target)"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "desktop/__init__.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "desktop/action_gate.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "DesktopActionGate",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, document_session=None)"
-              },
-              {
-                "name": "_validate_semantic_target",
-                "signature": "_validate_semantic_target(self, target)"
-              },
-              {
-                "name": "_validate_set_value_target",
-                "signature": "_validate_set_value_target(self, target)"
-              },
-              {
-                "name": "validate_request",
-                "signature": "validate_request(self, request)"
-              },
-              {
-                "name": "_apply_semantic_execution",
-                "signature": "_apply_semantic_execution(self, result, execution)"
-              },
-              {
-                "name": "execute",
-                "signature": "execute(self, request)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 1
       },
       {
         "path": "desktop/application_observer.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "_process_image",
-            "signature": "_process_image(process_id)"
-          },
-          {
-            "name": "_program_files_directory",
-            "signature": "_program_files_directory()"
-          },
-          {
-            "name": "_is_calculator_image",
-            "signature": "_is_calculator_image(path)"
-          },
-          {
-            "name": "observe_calculator",
-            "signature": "observe_calculator(timeout=5.0, poll_interval=0.1)"
-          }
-        ],
-        "classes": []
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "desktop/confirmation_authority.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "ConfirmationToken",
-            "methods": []
-          },
-          {
-            "name": "ConfirmationAuthority",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, ttl_seconds=30.0)"
-              },
-              {
-                "name": "_request_digest",
-                "signature": "_request_digest(self, request)"
-              },
-              {
-                "name": "issue",
-                "signature": "issue(self, request)"
-              },
-              {
-                "name": "consume",
-                "signature": "consume(self, token, request)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 2
       },
       {
         "path": "desktop/confirmation_ui.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "confirm_desktop_request",
-            "signature": "confirm_desktop_request(request)"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "desktop/consequence_policy.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "make_policy_result",
-            "signature": "make_policy_result(decision, reason, consequence, rule_id=None)"
-          }
-        ],
-        "classes": [
-          {
-            "name": "PolicyDecision",
-            "methods": []
-          },
-          {
-            "name": "PolicyResult",
-            "methods": [
-              {
-                "name": "may_execute",
-                "signature": "may_execute(self)"
-              }
-            ]
-          },
-          {
-            "name": "ConsequencePolicy",
-            "methods": [
-              {
-                "name": "evaluate",
-                "signature": "evaluate(self, request)"
-              }
-            ]
-          }
-        ]
+        "function_count": 1,
+        "class_count": 3
       },
       {
         "path": "desktop/desktop_execution_gate.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "DesktopExecutionGate",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, confirmation_authority=None, document_session=None)"
-              },
-              {
-                "name": "confirmation_authority",
-                "signature": "confirmation_authority(self)"
-              },
-              {
-                "name": "execute",
-                "signature": "execute(self, request, confirmation_token=None)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 1
       },
       {
         "path": "desktop/document_session.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "digest",
-            "signature": "digest(text)"
-          },
-          {
-            "name": "is_notepad_process",
-            "signature": "is_notepad_process(pid)"
-          }
-        ],
-        "classes": [
-          {
-            "name": "ScopedResolver",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, session)"
-              },
-              {
-                "name": "inspect_targets",
-                "signature": "inspect_targets(self, window_handle)"
-              }
-            ]
-          },
-          {
-            "name": "ScopedSemanticController",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, session)"
-              },
-              {
-                "name": "_connect_window",
-                "signature": "_connect_window(self, window_handle)"
-              }
-            ]
-          },
-          {
-            "name": "NotepadTestSession",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, content)"
-              },
-              {
-                "name": "semantic_controller",
-                "signature": "semantic_controller(self)"
-              },
-              {
-                "name": "open_request",
-                "signature": "open_request(self)"
-              },
-              {
-                "name": "_window_matches",
-                "signature": "_window_matches(self, handle)"
-              },
-              {
-                "name": "_resolve_editor",
-                "signature": "_resolve_editor(self, handle)"
-              },
-              {
-                "name": "editor",
-                "signature": "editor(self)"
-              },
-              {
-                "name": "open",
-                "signature": "open(self, request)"
-              },
-              {
-                "name": "edit_request",
-                "signature": "edit_request(self)"
-              },
-              {
-                "name": "export_request",
-                "signature": "export_request(self)"
-              },
-              {
-                "name": "validate",
-                "signature": "validate(self, request)"
-              },
-              {
-                "name": "export",
-                "signature": "export(self, request)"
-              },
-              {
-                "name": "state",
-                "signature": "state(self)"
-              },
-              {
-                "name": "close",
-                "signature": "close(self)"
-              }
-            ]
-          }
-        ]
+        "function_count": 2,
+        "class_count": 3
       },
       {
         "path": "desktop/input_controller.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "InputController",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, key_delay=0.02)"
-              },
-              {
-                "name": "_verify_foreground",
-                "signature": "_verify_foreground(self, expected_handle)"
-              },
-              {
-                "name": "type_text",
-                "signature": "type_text(self, expected_handle, text)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 1
       },
       {
         "path": "desktop/ollama_vision_provider.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "OllamaVisionProvider",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, model='qwen3-vl:2b')"
-              },
-              {
-                "name": "is_available",
-                "signature": "is_available(self)"
-              },
-              {
-                "name": "_build_prompt",
-                "signature": "_build_prompt(self, query)"
-              },
-              {
-                "name": "find_targets",
-                "signature": "find_targets(self, image_path, query)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 1
       },
       {
         "path": "desktop/perception.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "analyze_window_capabilities",
-            "signature": "analyze_window_capabilities(window)"
-          },
-          {
-            "name": "print_capability_analysis",
-            "signature": "print_capability_analysis(analysis)"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "desktop/policy_gate.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "DesktopPolicyGate",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, confirmation_authority=None)"
-              },
-              {
-                "name": "authorize",
-                "signature": "authorize(self, request, confirmation_token=None)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 1
       },
       {
         "path": "desktop/semantic_controller.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "normalize_text",
-            "signature": "normalize_text(value)"
-          }
-        ],
-        "classes": [
-          {
-            "name": "SemanticController",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, reacquire_delay=0.25)"
-              },
-              {
-                "name": "resolve_unique_window",
-                "signature": "resolve_unique_window(self, query)"
-              },
-              {
-                "name": "_connect_window",
-                "signature": "_connect_window(self, handle)"
-              },
-              {
-                "name": "inspect_semantic_targets",
-                "signature": "inspect_semantic_targets(self, window_handle)"
-              },
-              {
-                "name": "resolve_unique_target",
-                "signature": "resolve_unique_target(self, window_handle, role=None, name=None, exact_name=False, current_value=None, automation_id=None, class_name=None, required_capability=None, selected=None)"
-              },
-              {
-                "name": "_control_matches_descriptor",
-                "signature": "_control_matches_descriptor(self, control, descriptor, expected_value)"
-              },
-              {
-                "name": "_reacquire_target_for_execution",
-                "signature": "_reacquire_target_for_execution(self, window_handle, descriptor, expected_value)"
-              },
-              {
-                "name": "_read_live_toggle_state",
-                "signature": "_read_live_toggle_state(self, control)"
-              },
-              {
-                "name": "_read_live_selected_state",
-                "signature": "_read_live_selected_state(self, control)"
-              },
-              {
-                "name": "set_value",
-                "signature": "set_value(self, window_handle, target, expected_before, new_value)"
-              },
-              {
-                "name": "select",
-                "signature": "select(self, window_handle, target, expected_selected)"
-              },
-              {
-                "name": "toggle",
-                "signature": "toggle(self, window_handle, target, expected_state, requested_state)"
-              },
-              {
-                "name": "inspect_documents",
-                "signature": "inspect_documents(self, handle)"
-              },
-              {
-                "name": "resolve_unique_document",
-                "signature": "resolve_unique_document(self, handle, expected_text=None)"
-              },
-              {
-                "name": "_reacquire_document_for_execution",
-                "signature": "_reacquire_document_for_execution(self, window_handle, expected_before)"
-              },
-              {
-                "name": "set_document_text",
-                "signature": "set_document_text(self, window_handle, expected_before, new_text)"
-              }
-            ]
-          }
-        ]
+        "function_count": 1,
+        "class_count": 1
       },
       {
         "path": "desktop/semantic_target_resolver.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "normalize_semantic_text",
-            "signature": "normalize_semantic_text(value)"
-          }
-        ],
-        "classes": [
-          {
-            "name": "SemanticTargetResolver",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, max_controls=500)"
-              },
-              {
-                "name": "_connect_window",
-                "signature": "_connect_window(self, window_handle)"
-              },
-              {
-                "name": "_safe_attribute",
-                "signature": "_safe_attribute(self, control, attribute, default=None)"
-              },
-              {
-                "name": "_control_name",
-                "signature": "_control_name(self, control)"
-              },
-              {
-                "name": "_handle",
-                "signature": "_handle(self, control)"
-              },
-              {
-                "name": "_supports_pattern",
-                "signature": "_supports_pattern(self, control, attribute)"
-              },
-              {
-                "name": "_read_selection_state",
-                "signature": "_read_selection_state(self, control, supports_selection_item)"
-              },
-              {
-                "name": "_read_toggle_state",
-                "signature": "_read_toggle_state(self, control, supports_toggle)"
-              },
-              {
-                "name": "_build_target_descriptor",
-                "signature": "_build_target_descriptor(self, window_handle, index, control)"
-              },
-              {
-                "name": "inspect_targets",
-                "signature": "inspect_targets(self, window_handle)"
-              },
-              {
-                "name": "find_targets",
-                "signature": "find_targets(self, window_handle, role=None, name=None, exact_name=False, current_value=None, automation_id=None, class_name=None, required_capability=None, selected=None, toggle_state=None)"
-              },
-              {
-                "name": "resolve_unique_target",
-                "signature": "resolve_unique_target(self, window_handle, role=None, name=None, exact_name=False, current_value=None, automation_id=None, class_name=None, required_capability=None, selected=None, toggle_state=None)"
-              }
-            ]
-          }
-        ]
+        "function_count": 1,
+        "class_count": 1
       },
       {
         "path": "desktop/test_file_store.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "TestFileStore",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, session_id)"
-              },
-              {
-                "name": "path",
-                "signature": "path(self, name)"
-              },
-              {
-                "name": "lock_root",
-                "signature": "lock_root(self)"
-              },
-              {
-                "name": "create",
-                "signature": "create(self, name, text)"
-              },
-              {
-                "name": "verify",
-                "signature": "verify(self, name, text)"
-              },
-              {
-                "name": "close",
-                "signature": "close(self)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 1
       },
       {
         "path": "desktop/ui_inspector.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "inspect_window_controls",
-            "signature": "inspect_window_controls(handle, max_controls=200)"
-          },
-          {
-            "name": "summarize_control_types",
-            "signature": "summarize_control_types(inspection)"
-          },
-          {
-            "name": "has_interactive_controls",
-            "signature": "has_interactive_controls(inspection)"
-          },
-          {
-            "name": "print_inspection",
-            "signature": "print_inspection(inspection)"
-          }
-        ],
-        "classes": []
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "desktop/ui_target.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "validate_target",
-            "signature": "validate_target(target)"
-          },
-          {
-            "name": "target_center",
-            "signature": "target_center(target)"
-          },
-          {
-            "name": "target_to_dict",
-            "signature": "target_to_dict(target)"
-          }
-        ],
-        "classes": [
-          {
-            "name": "UITarget",
-            "methods": []
-          }
-        ]
+        "function_count": 3,
+        "class_count": 1
       },
       {
         "path": "desktop/user_confirmation.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "UserConfirmationBoundary",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, authority)"
-              },
-              {
-                "name": "process_user_decision",
-                "signature": "process_user_decision(self, request, approved)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 1
       },
       {
         "path": "desktop/vision_manager.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "VisionManager",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self)"
-              },
-              {
-                "name": "register_provider",
-                "signature": "register_provider(self, provider)"
-              },
-              {
-                "name": "unregister_provider",
-                "signature": "unregister_provider(self, provider_name)"
-              },
-              {
-                "name": "get_provider",
-                "signature": "get_provider(self, provider_name)"
-              },
-              {
-                "name": "list_providers",
-                "signature": "list_providers(self)"
-              },
-              {
-                "name": "select_provider",
-                "signature": "select_provider(self, preferred=None)"
-              },
-              {
-                "name": "_normalize_target",
-                "signature": "_normalize_target(self, raw_target, provider_name)"
-              },
-              {
-                "name": "find_targets",
-                "signature": "find_targets(self, image_path, query, preferred_provider=None)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 1
       },
       {
         "path": "desktop/vision_provider.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "VisionProvider",
-            "methods": [
-              {
-                "name": "get_info",
-                "signature": "get_info(self)"
-              },
-              {
-                "name": "is_available",
-                "signature": "is_available(self)"
-              },
-              {
-                "name": "find_targets",
-                "signature": "find_targets(self, image_path, query)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 1
       },
       {
         "path": "desktop/visual_observer.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "observe_window",
-            "signature": "observe_window(window, output_path)"
-          },
-          {
-            "name": "summarize_observation",
-            "signature": "summarize_observation(observation)"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "desktop/visual_perception.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_window_bounds",
-            "signature": "get_window_bounds(handle)"
-          },
-          {
-            "name": "analyze_image",
-            "signature": "analyze_image(output_path)"
-          },
-          {
-            "name": "capture_with_print_window",
-            "signature": "capture_with_print_window(handle, output_path)"
-          },
-          {
-            "name": "capture_with_screen_region",
-            "signature": "capture_with_screen_region(handle, output_path)"
-          },
-          {
-            "name": "capture_window",
-            "signature": "capture_window(handle, output_path)"
-          },
-          {
-            "name": "capture_prepared_window",
-            "signature": "capture_prepared_window(window, output_path)"
-          }
-        ],
-        "classes": []
+        "function_count": 6,
+        "class_count": 0
       },
       {
         "path": "desktop/window_controller.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "window_exists",
-            "signature": "window_exists(handle)"
-          },
-          {
-            "name": "get_window_process_id",
-            "signature": "get_window_process_id(handle)"
-          },
-          {
-            "name": "get_foreground_window",
-            "signature": "get_foreground_window()"
-          },
-          {
-            "name": "is_minimized",
-            "signature": "is_minimized(handle)"
-          },
-          {
-            "name": "restore_window",
-            "signature": "restore_window(handle)"
-          },
-          {
-            "name": "bring_to_foreground",
-            "signature": "bring_to_foreground(handle, wait_seconds=0.5)"
-          },
-          {
-            "name": "prepare_window_for_visual_capture",
-            "signature": "prepare_window_for_visual_capture(window)"
-          }
-        ],
-        "classes": []
+        "function_count": 7,
+        "class_count": 0
       },
       {
         "path": "desktop/window_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_uia_windows",
-            "signature": "get_uia_windows()"
-          },
-          {
-            "name": "get_win32_windows",
-            "signature": "get_win32_windows(include_titles=True)"
-          },
-          {
-            "name": "get_all_windows",
-            "signature": "get_all_windows()"
-          },
-          {
-            "name": "find_windows",
-            "signature": "find_windows(query, include_hidden=True)"
-          },
-          {
-            "name": "find_windows_by_process",
-            "signature": "find_windows_by_process(process_id)"
-          },
-          {
-            "name": "print_window",
-            "signature": "print_window(window, index=None)"
-          },
-          {
-            "name": "print_visible_windows",
-            "signature": "print_visible_windows()"
-          }
-        ],
-        "classes": []
+        "function_count": 7,
+        "class_count": 0
       },
       {
         "path": "dev.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "execution/__init__.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
+      },
+      {
+        "path": "execution/audit_schema.py",
+        "parse_success": true,
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "execution/condition_evaluator.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "ConditionResult",
-            "methods": []
-          },
-          {
-            "name": "ConditionSetResult",
-            "methods": []
-          },
-          {
-            "name": "ConditionEvaluator",
-            "methods": [
-              {
-                "name": "evaluate_condition",
-                "signature": "evaluate_condition(self, condition, state)"
-              },
-              {
-                "name": "evaluate_all",
-                "signature": "evaluate_all(self, conditions, state)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 3
+      },
+      {
+        "path": "execution/device_protocol.py",
+        "parse_success": true,
+        "function_count": 2,
+        "class_count": 7
       },
       {
         "path": "execution/document_workflow.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "execute_document_workflow",
-            "signature": "execute_document_workflow(session, history, confirmation_ui=None)"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "execution/execution_history.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "_normalize_key",
-            "signature": "_normalize_key(key)"
-          },
-          {
-            "name": "_is_sensitive_key",
-            "signature": "_is_sensitive_key(key)"
-          },
-          {
-            "name": "sanitize_for_history",
-            "signature": "sanitize_for_history(value)"
-          },
-          {
-            "name": "generate_event_id",
-            "signature": "generate_event_id()"
-          },
-          {
-            "name": "utc_timestamp",
-            "signature": "utc_timestamp()"
-          }
-        ],
-        "classes": [
-          {
-            "name": "ExecutionEvent",
-            "methods": [
-              {
-                "name": "__post_init__",
-                "signature": "__post_init__(self)"
-              },
-              {
-                "name": "to_dict",
-                "signature": "to_dict(self)"
-              }
-            ]
-          },
-          {
-            "name": "ExecutionHistory",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self)"
-              },
-              {
-                "name": "record",
-                "signature": "record(self, event)"
-              },
-              {
-                "name": "all_events",
-                "signature": "all_events(self)"
-              },
-              {
-                "name": "events_for_task",
-                "signature": "events_for_task(self, task_id)"
-              },
-              {
-                "name": "events_for_step",
-                "signature": "events_for_step(self, step_id)"
-              },
-              {
-                "name": "count",
-                "signature": "count(self)"
-              },
-              {
-                "name": "clear",
-                "signature": "clear(self)"
-              }
-            ]
-          }
-        ]
+        "function_count": 6,
+        "class_count": 2
       },
       {
         "path": "execution/execution_router.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "RouteResult",
-            "methods": []
-          },
-          {
-            "name": "ExecutionRouter",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self)"
-              },
-              {
-                "name": "register_backend",
-                "signature": "register_backend(self, agent, backend)"
-              },
-              {
-                "name": "has_backend",
-                "signature": "has_backend(self, agent)"
-              },
-              {
-                "name": "route",
-                "signature": "route(self, agent, action, arguments)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 2
       },
       {
         "path": "execution/failure_analyzer.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "FailureCategory",
-            "methods": []
-          },
-          {
-            "name": "RecoveryDisposition",
-            "methods": []
-          },
-          {
-            "name": "FailureAnalysis",
-            "methods": [
-              {
-                "name": "to_dict",
-                "signature": "to_dict(self)"
-              }
-            ]
-          },
-          {
-            "name": "FailureAnalyzer",
-            "methods": [
-              {
-                "name": "analyze",
-                "signature": "analyze(self, report)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 4
       },
       {
         "path": "execution/failure_report.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "FailureReport",
-            "methods": [
-              {
-                "name": "to_dict",
-                "signature": "to_dict(self)"
-              }
-            ]
-          },
-          {
-            "name": "FailureReportBuilder",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, max_evidence_events=DEFAULT_MAX_EVIDENCE_EVENTS)"
-              },
-              {
-                "name": "_find_task_failure",
-                "signature": "_find_task_failure(self, events)"
-              },
-              {
-                "name": "_find_step_failure",
-                "signature": "_find_step_failure(self, events, failed_step_id)"
-              },
-              {
-                "name": "_find_specific_failure",
-                "signature": "_find_specific_failure(self, events, failed_step_id)"
-              },
-              {
-                "name": "_bounded_evidence",
-                "signature": "_bounded_evidence(self, events)"
-              },
-              {
-                "name": "build",
-                "signature": "build(self, history, task_id)"
-              }
-            ]
-          }
-        ]
+        "function_count": 1,
+        "class_count": 2
       },
       {
         "path": "execution/notepad_smoke.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
+      },
+      {
+        "path": "execution/orchestrator.py",
+        "parse_success": true,
+        "function_count": 3,
+        "class_count": 1
       },
       {
         "path": "execution/recovery_pipeline.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "RecoveryPipelineResult",
-            "methods": []
-          },
-          {
-            "name": "RecoveryPipeline",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self)"
-              },
-              {
-                "name": "prepare",
-                "signature": "prepare(self, history, task_id)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 2
       },
       {
         "path": "execution/recovery_planning_request.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "generate_request_id",
-            "signature": "generate_request_id()"
-          },
-          {
-            "name": "utc_timestamp",
-            "signature": "utc_timestamp()"
-          }
-        ],
-        "classes": [
-          {
-            "name": "RecoveryPlanningRequest",
-            "methods": [
-              {
-                "name": "__post_init__",
-                "signature": "__post_init__(self)"
-              },
-              {
-                "name": "to_dict",
-                "signature": "to_dict(self)"
-              }
-            ]
-          },
-          {
-            "name": "RecoveryPlanningRequestBuilder",
-            "methods": [
-              {
-                "name": "build",
-                "signature": "build(self, proposal, analysis)"
-              }
-            ]
-          }
-        ]
+        "function_count": 2,
+        "class_count": 2
       },
       {
         "path": "execution/recovery_proposal.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "generate_proposal_id",
-            "signature": "generate_proposal_id()"
-          }
-        ],
-        "classes": [
-          {
-            "name": "RecoveryProposalType",
-            "methods": []
-          },
-          {
-            "name": "RecoveryProposal",
-            "methods": [
-              {
-                "name": "__post_init__",
-                "signature": "__post_init__(self)"
-              },
-              {
-                "name": "to_dict",
-                "signature": "to_dict(self)"
-              }
-            ]
-          },
-          {
-            "name": "RecoveryProposalBuilder",
-            "methods": [
-              {
-                "name": "build",
-                "signature": "build(self, analysis)"
-              }
-            ]
-          }
-        ]
+        "function_count": 1,
+        "class_count": 3
+      },
+      {
+        "path": "execution/regression_suite.py",
+        "parse_success": true,
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "execution/runtime.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "_is_calculator_application",
-            "signature": "_is_calculator_application(application)"
-          },
-          {
-            "name": "_requires_calculator_observation",
-            "signature": "_requires_calculator_observation(tool_name, arguments)"
-          },
-          {
-            "name": "_registered_backend",
-            "signature": "_registered_backend(expected_agent)"
-          },
-          {
-            "name": "execute_plan",
-            "signature": "execute_plan(command, plan, history=None, confirmation_ui=None)"
-          },
-          {
-            "name": "execute_command",
-            "signature": "execute_command(command, history=None, confirmation_ui=None)"
-          }
-        ],
-        "classes": []
+        "function_count": 5,
+        "class_count": 0
+      },
+      {
+        "path": "execution/safe_failure.py",
+        "parse_success": true,
+        "function_count": 3,
+        "class_count": 2
       },
       {
         "path": "execution/smoke_calculator.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "execution/task.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "generate_task_id",
-            "signature": "generate_task_id()"
-          }
-        ],
-        "classes": [
-          {
-            "name": "Task",
-            "methods": [
-              {
-                "name": "__post_init__",
-                "signature": "__post_init__(self)"
-              },
-              {
-                "name": "add_step",
-                "signature": "add_step(self, step)"
-              },
-              {
-                "name": "mark_running",
-                "signature": "mark_running(self)"
-              },
-              {
-                "name": "mark_waiting_for_user",
-                "signature": "mark_waiting_for_user(self, reason)"
-              },
-              {
-                "name": "resume",
-                "signature": "resume(self)"
-              },
-              {
-                "name": "mark_completed",
-                "signature": "mark_completed(self, result=None)"
-              },
-              {
-                "name": "mark_failed",
-                "signature": "mark_failed(self, error)"
-              },
-              {
-                "name": "get_current_step",
-                "signature": "get_current_step(self)"
-              },
-              {
-                "name": "advance_step",
-                "signature": "advance_step(self)"
-              },
-              {
-                "name": "has_remaining_steps",
-                "signature": "has_remaining_steps(self)"
-              },
-              {
-                "name": "to_dict",
-                "signature": "to_dict(self)"
-              }
-            ]
-          }
-        ]
+        "function_count": 1,
+        "class_count": 1
       },
       {
         "path": "execution/task_executor.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "StepExecutionResult",
-            "methods": []
-          },
-          {
-            "name": "TaskExecutor",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self, state_provider=None, execution_router=None, execution_history=None)"
-              },
-              {
-                "name": "execution_history",
-                "signature": "execution_history(self)"
-              },
-              {
-                "name": "_record_event",
-                "signature": "_record_event(self, event_type, task, step=None, details=None)"
-              },
-              {
-                "name": "register_action",
-                "signature": "register_action(self, action, handler)"
-              },
-              {
-                "name": "has_action",
-                "signature": "has_action(self, action)"
-              },
-              {
-                "name": "_get_state",
-                "signature": "_get_state(self)"
-              },
-              {
-                "name": "_evaluate_conditions",
-                "signature": "_evaluate_conditions(self, conditions, phase)"
-              },
-              {
-                "name": "_normalize_raw_result",
-                "signature": "_normalize_raw_result(self, raw_result, source_name)"
-              },
-              {
-                "name": "_execute_local_step",
-                "signature": "_execute_local_step(self, step)"
-              },
-              {
-                "name": "_execute_routed_step",
-                "signature": "_execute_routed_step(self, step)"
-              },
-              {
-                "name": "_execute_step",
-                "signature": "_execute_step(self, step)"
-              },
-              {
-                "name": "execute",
-                "signature": "execute(self, task, approved_step_id=None)"
-              }
-            ]
-          }
-        ]
+        "function_count": 0,
+        "class_count": 2
       },
       {
         "path": "execution/task_state.py",
         "parse_success": true,
-        "functions": [],
-        "classes": [
-          {
-            "name": "TaskStatus",
-            "methods": []
-          },
-          {
-            "name": "StepStatus",
-            "methods": []
-          }
-        ]
+        "function_count": 0,
+        "class_count": 2
       },
       {
         "path": "execution/task_step.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "generate_step_id",
-            "signature": "generate_step_id()"
-          }
-        ],
-        "classes": [
-          {
-            "name": "TaskStep",
-            "methods": [
-              {
-                "name": "__post_init__",
-                "signature": "__post_init__(self)"
-              },
-              {
-                "name": "mark_running",
-                "signature": "mark_running(self)"
-              },
-              {
-                "name": "mark_waiting_for_user",
-                "signature": "mark_waiting_for_user(self, reason)"
-              },
-              {
-                "name": "mark_completed",
-                "signature": "mark_completed(self, result=None)"
-              },
-              {
-                "name": "mark_failed",
-                "signature": "mark_failed(self, error, result=None)"
-              },
-              {
-                "name": "mark_skipped",
-                "signature": "mark_skipped(self, reason)"
-              },
-              {
-                "name": "is_terminal",
-                "signature": "is_terminal(self)"
-              },
-              {
-                "name": "to_dict",
-                "signature": "to_dict(self)"
-              }
-            ]
-          }
-        ]
+        "function_count": 1,
+        "class_count": 1
+      },
+      {
+        "path": "execution/test_broker_contract.py",
+        "parse_success": true,
+        "function_count": 6,
+        "class_count": 0
       },
       {
         "path": "execution/test_confirmation_pause.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "state_provider",
-            "signature": "state_provider()"
-          },
-          {
-            "name": "safe_action",
-            "signature": "safe_action(arguments)"
-          },
-          {
-            "name": "reset",
-            "signature": "reset()"
-          },
-          {
-            "name": "test_pause_and_resume",
-            "signature": "test_pause_and_resume()"
-          },
-          {
-            "name": "test_changed_state_blocks_after_approval",
-            "signature": "test_changed_state_blocks_after_approval()"
-          },
-          {
-            "name": "test_wrong_step_approval_does_not_execute",
-            "signature": "test_wrong_step_approval_does_not_execute()"
-          },
-          {
-            "name": "test_approval_does_not_leak",
-            "signature": "test_approval_does_not_leak()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 8,
+        "class_count": 0
+      },
+      {
+        "path": "execution/test_device_protocol.py",
+        "parse_success": true,
+        "function_count": 12,
+        "class_count": 1
       },
       {
         "path": "execution/test_document_workflow.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "run",
-            "signature": "run(session=None, ui=lambda request: True)"
-          },
-          {
-            "name": "opened",
-            "signature": "opened()"
-          },
-          {
-            "name": "test_success_through_planner_runtime_router_gate_and_semantic_controller",
-            "signature": "test_success_through_planner_runtime_router_gate_and_semantic_controller()"
-          },
-          {
-            "name": "test_missing_confirmation_stops_before_launch",
-            "signature": "test_missing_confirmation_stops_before_launch()"
-          },
-          {
-            "name": "test_declined_or_nonboolean_consent_stops",
-            "signature": "test_declined_or_nonboolean_consent_stops()"
-          },
-          {
-            "name": "test_edit_denial_stops_export",
-            "signature": "test_edit_denial_stops_export()"
-          },
-          {
-            "name": "test_expired_authorization",
-            "signature": "test_expired_authorization()"
-          },
-          {
-            "name": "test_reused_authorization",
-            "signature": "test_reused_authorization()"
-          },
-          {
-            "name": "test_wrong_target_and_action_do_not_borrow_authorization",
-            "signature": "test_wrong_target_and_action_do_not_borrow_authorization()"
-          },
-          {
-            "name": "test_cross_session_authority_is_rejected",
-            "signature": "test_cross_session_authority_is_rejected()"
-          },
-          {
-            "name": "test_wrong_document_or_stale_identity_after_confirmation",
-            "signature": "test_wrong_document_or_stale_identity_after_confirmation()"
-          },
-          {
-            "name": "test_semantic_mutation_failure_and_wrong_content",
-            "signature": "test_semantic_mutation_failure_and_wrong_content()"
-          },
-          {
-            "name": "test_export_revalidates_after_user_decision",
-            "signature": "test_export_revalidates_after_user_decision()"
-          },
-          {
-            "name": "test_failed_export_and_independent_readback",
-            "signature": "test_failed_export_and_independent_readback()"
-          },
-          {
-            "name": "test_malformed_gate_result_cannot_complete",
-            "signature": "test_malformed_gate_result_cannot_complete()"
-          },
-          {
-            "name": "test_planner_authority_and_arbitrary_paths_rejected",
-            "signature": "test_planner_authority_and_arbitrary_paths_rejected()"
-          },
-          {
-            "name": "test_unbound_gate_and_forged_token_cannot_open_document",
-            "signature": "test_unbound_gate_and_forged_token_cannot_open_document()"
-          },
-          {
-            "name": "test_unauthorized_export_destination",
-            "signature": "test_unauthorized_export_destination()"
-          },
-          {
-            "name": "test_history_and_errors_exclude_content_tokens_paths_and_ui_identity",
-            "signature": "test_history_and_errors_exclude_content_tokens_paths_and_ui_identity()"
-          },
-          {
-            "name": "test_path_traversal_and_arbitrary_names_rejected_without_io",
-            "signature": "test_path_traversal_and_arbitrary_names_rejected_without_io()"
-          },
-          {
-            "name": "test_reparse_directory_rejected_and_handle_closed",
-            "signature": "test_reparse_directory_rejected_and_handle_closed()"
-          },
-          {
-            "name": "test_real_confined_file_store_roundtrip_no_overwrite",
-            "signature": "test_real_confined_file_store_roundtrip_no_overwrite()"
-          },
-          {
-            "name": "test_existing_path_collision_refused",
-            "signature": "test_existing_path_collision_refused()"
-          },
-          {
-            "name": "test_real_adapter_rejects_ambiguous_controls_before_value_read",
-            "signature": "test_real_adapter_rejects_ambiguous_controls_before_value_read()"
-          },
-          {
-            "name": "test_real_adapter_rejects_ambiguous_windows",
-            "signature": "test_real_adapter_rejects_ambiguous_windows()"
-          },
-          {
-            "name": "test_wrong_window_rejected_before_uia_read",
-            "signature": "test_wrong_window_rejected_before_uia_read()"
-          },
-          {
-            "name": "test_changed_precondition_at_last_semantic_reacquisition",
-            "signature": "test_changed_precondition_at_last_semantic_reacquisition()"
-          },
-          {
-            "name": "test_real_dialog_only_explicit_yes_approves",
-            "signature": "test_real_dialog_only_explicit_yes_approves()"
-          },
-          {
-            "name": "test_semantic_error_or_nonboolean_result_never_becomes_success",
-            "signature": "test_semantic_error_or_nonboolean_result_never_becomes_success()"
-          },
-          {
-            "name": "test_password_control_is_rejected_before_value_access",
-            "signature": "test_password_control_is_rejected_before_value_access()"
-          },
-          {
-            "name": "test_notepad_image_lookalikes_rejected",
-            "signature": "test_notepad_image_lookalikes_rejected()"
-          },
-          {
-            "name": "test_short_file_write_is_rejected",
-            "signature": "test_short_file_write_is_rejected()"
-          },
-          {
-            "name": "test_file_read_failure_and_changed_identity_fail_verification",
-            "signature": "test_file_read_failure_and_changed_identity_fail_verification()"
-          },
-          {
-            "name": "test_exact_content_verification_rejects_extra_newline",
-            "signature": "test_exact_content_verification_rejects_extra_newline()"
-          },
-          {
-            "name": "test_bound_gate_cannot_be_used_for_raw_input_or_browser_actions",
-            "signature": "test_bound_gate_cannot_be_used_for_raw_input_or_browser_actions()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": [
-          {
-            "name": "MemoryFiles",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self)"
-              },
-              {
-                "name": "path",
-                "signature": "path(self, name)"
-              },
-              {
-                "name": "create",
-                "signature": "create(self, name, text)"
-              },
-              {
-                "name": "verify",
-                "signature": "verify(self, name, text)"
-              },
-              {
-                "name": "close",
-                "signature": "close(self)"
-              }
-            ]
-          },
-          {
-            "name": "FakeControl",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self)"
-              },
-              {
-                "name": "window_text",
-                "signature": "window_text(self)"
-              },
-              {
-                "name": "is_visible",
-                "signature": "is_visible(self)"
-              },
-              {
-                "name": "is_enabled",
-                "signature": "is_enabled(self)"
-              },
-              {
-                "name": "SetValue",
-                "signature": "SetValue(self, value)"
-              }
-            ]
-          },
-          {
-            "name": "FakeSession",
-            "methods": [
-              {
-                "name": "__init__",
-                "signature": "__init__(self)"
-              },
-              {
-                "name": "_window_matches",
-                "signature": "_window_matches(self, handle)"
-              },
-              {
-                "name": "_resolve_editor",
-                "signature": "_resolve_editor(self, handle)"
-              },
-              {
-                "name": "open",
-                "signature": "open(self, request)"
-              },
-              {
-                "name": "semantic_controller",
-                "signature": "semantic_controller(self)"
-              }
-            ]
-          }
-        ]
+        "function_count": 37,
+        "class_count": 3
       },
       {
         "path": "execution/test_execution_history.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "test_basic_event_recording",
-            "signature": "test_basic_event_recording()"
-          },
-          {
-            "name": "test_secret_redaction",
-            "signature": "test_secret_redaction()"
-          },
-          {
-            "name": "test_nested_secret_redaction",
-            "signature": "test_nested_secret_redaction()"
-          },
-          {
-            "name": "test_original_data_not_modified",
-            "signature": "test_original_data_not_modified()"
-          },
-          {
-            "name": "test_history_contains_only_redacted_event",
-            "signature": "test_history_contains_only_redacted_event()"
-          },
-          {
-            "name": "test_task_and_step_queries",
-            "signature": "test_task_and_step_queries()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 7,
+        "class_count": 0
       },
       {
         "path": "execution/test_execution_router.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "system_backend",
-            "signature": "system_backend(action, arguments)"
-          },
-          {
-            "name": "desktop_backend",
-            "signature": "desktop_backend(action, arguments)"
-          },
-          {
-            "name": "failing_backend",
-            "signature": "failing_backend(action, arguments)"
-          },
-          {
-            "name": "reset_calls",
-            "signature": "reset_calls()"
-          },
-          {
-            "name": "test_system_route",
-            "signature": "test_system_route()"
-          },
-          {
-            "name": "test_desktop_route",
-            "signature": "test_desktop_route()"
-          },
-          {
-            "name": "test_missing_backend_fails_closed",
-            "signature": "test_missing_backend_fails_closed()"
-          },
-          {
-            "name": "test_backend_failure_propagates",
-            "signature": "test_backend_failure_propagates()"
-          },
-          {
-            "name": "test_duplicate_backend_rejected",
-            "signature": "test_duplicate_backend_rejected()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 10,
+        "class_count": 0
       },
       {
         "path": "execution/test_failure_analyzer.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "make_report",
-            "signature": "make_report(stage, error, agent='desktop', action='set_value')"
-          },
-          {
-            "name": "test_precondition_analysis",
-            "signature": "test_precondition_analysis()"
-          },
-          {
-            "name": "test_postcondition_analysis",
-            "signature": "test_postcondition_analysis()"
-          },
-          {
-            "name": "test_routing_analysis",
-            "signature": "test_routing_analysis()"
-          },
-          {
-            "name": "test_generic_execution_analysis",
-            "signature": "test_generic_execution_analysis()"
-          },
-          {
-            "name": "test_unknown_fails_closed",
-            "signature": "test_unknown_fails_closed()"
-          },
-          {
-            "name": "test_success_report_rejected",
-            "signature": "test_success_report_rejected()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 8,
+        "class_count": 0
       },
       {
         "path": "execution/test_failure_report.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "state_provider",
-            "signature": "state_provider()"
-          },
-          {
-            "name": "successful_action",
-            "signature": "successful_action(arguments)"
-          },
-          {
-            "name": "failing_action",
-            "signature": "failing_action(arguments)"
-          },
-          {
-            "name": "test_execution_failure_report",
-            "signature": "test_execution_failure_report()"
-          },
-          {
-            "name": "test_precondition_failure_report",
-            "signature": "test_precondition_failure_report()"
-          },
-          {
-            "name": "test_successful_task_is_not_failure",
-            "signature": "test_successful_task_is_not_failure()"
-          },
-          {
-            "name": "test_report_remains_sanitized",
-            "signature": "test_report_remains_sanitized()"
-          },
-          {
-            "name": "test_evidence_is_bounded",
-            "signature": "test_evidence_is_bounded()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 9,
+        "class_count": 0
+      },
+      {
+        "path": "execution/test_finalization_gate.py",
+        "parse_success": true,
+        "function_count": 6,
+        "class_count": 0
+      },
+      {
+        "path": "execution/test_orchestrator.py",
+        "parse_success": true,
+        "function_count": 19,
+        "class_count": 0
+      },
+      {
+        "path": "execution/test_privacy_hardening.py",
+        "parse_success": true,
+        "function_count": 12,
+        "class_count": 0
       },
       {
         "path": "execution/test_recovery_pipeline.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "failing_action",
-            "signature": "failing_action(arguments)"
-          },
-          {
-            "name": "test_failed_task_remains_failed",
-            "signature": "test_failed_task_remains_failed()"
-          },
-          {
-            "name": "test_recovery_creates_planning_request",
-            "signature": "test_recovery_creates_planning_request()"
-          },
-          {
-            "name": "test_planning_request_is_not_executable",
-            "signature": "test_planning_request_is_not_executable()"
-          },
-          {
-            "name": "test_new_request_has_lineage",
-            "signature": "test_new_request_has_lineage()"
-          },
-          {
-            "name": "test_successful_task_rejected",
-            "signature": "test_successful_task_rejected()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 7,
+        "class_count": 0
       },
       {
         "path": "execution/test_recovery_proposal.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "make_analysis",
-            "signature": "make_analysis(disposition, category=FailureCategory.EXECUTION)"
-          },
-          {
-            "name": "test_replan_proposal",
-            "signature": "test_replan_proposal()"
-          },
-          {
-            "name": "test_reobserve_proposal",
-            "signature": "test_reobserve_proposal()"
-          },
-          {
-            "name": "test_investigate_proposal",
-            "signature": "test_investigate_proposal()"
-          },
-          {
-            "name": "test_stop_proposal",
-            "signature": "test_stop_proposal()"
-          },
-          {
-            "name": "test_proposal_contains_no_execution_authority",
-            "signature": "test_proposal_contains_no_execution_authority()"
-          },
-          {
-            "name": "test_unique_proposal_ids",
-            "signature": "test_unique_proposal_ids()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 8,
+        "class_count": 0
       },
       {
         "path": "execution/test_routed_task_executor.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "system_backend",
-            "signature": "system_backend(action, arguments)"
-          },
-          {
-            "name": "desktop_backend",
-            "signature": "desktop_backend(action, arguments)"
-          },
-          {
-            "name": "dangerous_local_fallback",
-            "signature": "dangerous_local_fallback(arguments)"
-          },
-          {
-            "name": "reset_calls",
-            "signature": "reset_calls()"
-          },
-          {
-            "name": "test_multi_backend_task",
-            "signature": "test_multi_backend_task()"
-          },
-          {
-            "name": "test_missing_router_blocks_routed_step",
-            "signature": "test_missing_router_blocks_routed_step()"
-          },
-          {
-            "name": "test_missing_backend_does_not_use_local_fallback",
-            "signature": "test_missing_backend_does_not_use_local_fallback()"
-          },
-          {
-            "name": "test_unknown_agent_stops_later_steps",
-            "signature": "test_unknown_agent_stops_later_steps()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 9,
+        "class_count": 0
       },
       {
         "path": "execution/test_runtime_integration.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "test_successful_routed_execution",
-            "signature": "test_successful_routed_execution()"
-          },
-          {
-            "name": "test_unknown_tool_rejected",
-            "signature": "test_unknown_tool_rejected()"
-          },
-          {
-            "name": "test_invalid_arguments_rejected",
-            "signature": "test_invalid_arguments_rejected()"
-          },
-          {
-            "name": "test_unregistered_launch_target_rejected",
-            "signature": "test_unregistered_launch_target_rejected()"
-          },
-          {
-            "name": "test_failed_tool_execution",
-            "signature": "test_failed_tool_execution()"
-          },
-          {
-            "name": "test_tool_exception_fails_closed",
-            "signature": "test_tool_exception_fails_closed()"
-          },
-          {
-            "name": "test_failed_real_world_verification",
-            "signature": "test_failed_real_world_verification()"
-          },
-          {
-            "name": "test_observation_exception_fails_closed",
-            "signature": "test_observation_exception_fails_closed()"
-          },
-          {
-            "name": "test_policy_permission_and_confirmation_blocking",
-            "signature": "test_policy_permission_and_confirmation_blocking()"
-          },
-          {
-            "name": "test_technical_gate_blocks_execution",
-            "signature": "test_technical_gate_blocks_execution()"
-          },
-          {
-            "name": "test_planner_cannot_supply_authorization",
-            "signature": "test_planner_cannot_supply_authorization()"
-          },
-          {
-            "name": "test_registry_risk_requires_confirmation",
-            "signature": "test_registry_risk_requires_confirmation()"
-          },
-          {
-            "name": "test_browser_compatibility_and_false_result",
-            "signature": "test_browser_compatibility_and_false_result()"
-          },
-          {
-            "name": "test_generic_calculator_launch_requires_observation",
-            "signature": "test_generic_calculator_launch_requires_observation()"
-          },
-          {
-            "name": "test_window_title_alone_is_not_verification",
-            "signature": "test_window_title_alone_is_not_verification()"
-          },
-          {
-            "name": "test_visible_calculator_observation_and_minimized_rejection",
-            "signature": "test_visible_calculator_observation_and_minimized_rejection()"
-          },
-          {
-            "name": "test_legacy_semantic_policy_is_preserved",
-            "signature": "test_legacy_semantic_policy_is_preserved()"
-          },
-          {
-            "name": "test_main_reports_verification_failure",
-            "signature": "test_main_reports_verification_failure()"
-          },
-          {
-            "name": "test_main_clarification_and_unsupported_compatibility",
-            "signature": "test_main_clarification_and_unsupported_compatibility()"
-          },
-          {
-            "name": "test_direct_launch_cannot_bypass_technical_gate",
-            "signature": "test_direct_launch_cannot_bypass_technical_gate()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 21,
+        "class_count": 0
       },
       {
         "path": "execution/test_security_review.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "test_browser_tools_require_confirmation_without_network",
-            "signature": "test_browser_tools_require_confirmation_without_network()"
-          },
-          {
-            "name": "test_discovered_shortcut_is_not_automatic_authorization",
-            "signature": "test_discovered_shortcut_is_not_automatic_authorization()"
-          },
-          {
-            "name": "test_step_id_is_not_security_authorization",
-            "signature": "test_step_id_is_not_security_authorization()"
-          },
-          {
-            "name": "test_forged_confirmation_token_cannot_reach_os",
-            "signature": "test_forged_confirmation_token_cannot_reach_os()"
-          },
-          {
-            "name": "test_agents_revalidate_entire_plan_and_ownership",
-            "signature": "test_agents_revalidate_entire_plan_and_ownership()"
-          },
-          {
-            "name": "test_registry_discovery_error_fails_closed",
-            "signature": "test_registry_discovery_error_fails_closed()"
-          },
-          {
-            "name": "test_router_rejects_contradictory_results",
-            "signature": "test_router_rejects_contradictory_results()"
-          },
-          {
-            "name": "test_local_executor_rejects_contradictory_results",
-            "signature": "test_local_executor_rejects_contradictory_results()"
-          },
-          {
-            "name": "test_runtime_history_redacts_intent_and_argument_values",
-            "signature": "test_runtime_history_redacts_intent_and_argument_values()"
-          },
-          {
-            "name": "test_observer_exception_does_not_leak_into_history_or_errors",
-            "signature": "test_observer_exception_does_not_leak_into_history_or_errors()"
-          },
-          {
-            "name": "test_router_exception_does_not_leak_private_message",
-            "signature": "test_router_exception_does_not_leak_private_message()"
-          },
-          {
-            "name": "test_main_and_parser_do_not_echo_raw_model_content",
-            "signature": "test_main_and_parser_do_not_echo_raw_model_content()"
-          },
-          {
-            "name": "test_llm_ignores_remote_host_and_proxy_environment",
-            "signature": "test_llm_ignores_remote_host_and_proxy_environment()"
-          },
-          {
-            "name": "test_nonlocal_model_rejected_before_client_creation",
-            "signature": "test_nonlocal_model_rejected_before_client_creation()"
-          },
-          {
-            "name": "test_calculator_package_identity_rejects_lookalikes",
-            "signature": "test_calculator_package_identity_rejects_lookalikes()"
-          },
-          {
-            "name": "test_titleless_observation_does_not_read_window_text",
-            "signature": "test_titleless_observation_does_not_read_window_text()"
-          },
-          {
-            "name": "test_observer_requests_titleless_metadata",
-            "signature": "test_observer_requests_titleless_metadata()"
-          },
-          {
-            "name": "test_finalizer_document_exception_is_exact",
-            "signature": "test_finalizer_document_exception_is_exact()"
-          },
-          {
-            "name": "test_finalizer_compiles_execution_directory",
-            "signature": "test_finalizer_compiles_execution_directory()"
-          },
-          {
-            "name": "test_dry_run_never_calls_finalization_mutations",
-            "signature": "test_dry_run_never_calls_finalization_mutations()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 21,
+        "class_count": 0
+      },
+      {
+        "path": "execution/test_skill_isolation.py",
+        "parse_success": true,
+        "function_count": 7,
+        "class_count": 0
+      },
+      {
+        "path": "execution/test_source_security.py",
+        "parse_success": true,
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "execution/test_task_conditions.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "state_provider",
-            "signature": "state_provider()"
-          },
-          {
-            "name": "write_text",
-            "signature": "write_text(arguments)"
-          },
-          {
-            "name": "lying_write_action",
-            "signature": "lying_write_action(arguments)"
-          },
-          {
-            "name": "reset_state",
-            "signature": "reset_state()"
-          },
-          {
-            "name": "test_all_preconditions_pass",
-            "signature": "test_all_preconditions_pass()"
-          },
-          {
-            "name": "test_failed_precondition_blocks_action",
-            "signature": "test_failed_precondition_blocks_action()"
-          },
-          {
-            "name": "test_failed_postcondition_rejects_false_success",
-            "signature": "test_failed_postcondition_rejects_false_success()"
-          },
-          {
-            "name": "test_unknown_condition_fails_closed",
-            "signature": "test_unknown_condition_fails_closed()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 9,
+        "class_count": 0
       },
       {
         "path": "execution/test_task_execution_history.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "state_provider",
-            "signature": "state_provider()"
-          },
-          {
-            "name": "action_handler",
-            "signature": "action_handler(arguments)"
-          },
-          {
-            "name": "failing_handler",
-            "signature": "failing_handler(arguments)"
-          },
-          {
-            "name": "reset",
-            "signature": "reset()"
-          },
-          {
-            "name": "event_types",
-            "signature": "event_types(history)"
-          },
-          {
-            "name": "test_successful_history",
-            "signature": "test_successful_history()"
-          },
-          {
-            "name": "test_failure_history_stops_task",
-            "signature": "test_failure_history_stops_task()"
-          },
-          {
-            "name": "test_confirmation_history",
-            "signature": "test_confirmation_history()"
-          },
-          {
-            "name": "test_secret_never_appears_in_history",
-            "signature": "test_secret_never_appears_in_history()"
-          },
-          {
-            "name": "test_changed_state_history",
-            "signature": "test_changed_state_history()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 13,
+        "class_count": 0
       },
       {
         "path": "execution/test_task_executor.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "succeed",
-            "signature": "succeed(arguments)"
-          },
-          {
-            "name": "fail",
-            "signature": "fail(arguments)"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "initialize_project_state.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "knowledge/__init__.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "knowledge/bridge_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "calculate_sha256",
-            "signature": "calculate_sha256(path)"
-          },
-          {
-            "name": "write_json",
-            "signature": "write_json(path, data)"
-          },
-          {
-            "name": "refresh_knowledge_bridge",
-            "signature": "refresh_knowledge_bridge()"
-          },
-          {
-            "name": "verify_knowledge_bridge",
-            "signature": "verify_knowledge_bridge()"
-          }
-        ],
-        "classes": []
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "knowledge/canonical_exporter.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_all_relationships",
-            "signature": "get_all_relationships()"
-          },
-          {
-            "name": "get_all_tests",
-            "signature": "get_all_tests()"
-          },
-          {
-            "name": "build_knowledge_export",
-            "signature": "build_knowledge_export()"
-          },
-          {
-            "name": "save_knowledge_export",
-            "signature": "save_knowledge_export()"
-          }
-        ],
-        "classes": []
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "knowledge/canonical_query.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "row_to_dict",
-            "signature": "row_to_dict(row)"
-          },
-          {
-            "name": "rows_to_dicts",
-            "signature": "rows_to_dicts(rows)"
-          },
-          {
-            "name": "get_knowledge_summary",
-            "signature": "get_knowledge_summary()"
-          },
-          {
-            "name": "get_all_events",
-            "signature": "get_all_events()"
-          },
-          {
-            "name": "get_recent_events",
-            "signature": "get_recent_events(limit=10)"
-          },
-          {
-            "name": "get_events_by_day",
-            "signature": "get_events_by_day(day)"
-          },
-          {
-            "name": "get_events_by_version",
-            "signature": "get_events_by_version(version)"
-          },
-          {
-            "name": "get_events_by_type",
-            "signature": "get_events_by_type(event_type)"
-          },
-          {
-            "name": "get_events_by_component",
-            "signature": "get_events_by_component(component)"
-          },
-          {
-            "name": "search_events",
-            "signature": "search_events(search_term)"
-          },
-          {
-            "name": "get_skills",
-            "signature": "get_skills()"
-          },
-          {
-            "name": "get_capabilities",
-            "signature": "get_capabilities()"
-          },
-          {
-            "name": "get_research_sources",
-            "signature": "get_research_sources()"
-          },
-          {
-            "name": "search_research",
-            "signature": "search_research(search_term)"
-          },
-          {
-            "name": "get_bugs",
-            "signature": "get_bugs()"
-          },
-          {
-            "name": "get_decisions",
-            "signature": "get_decisions()"
-          },
-          {
-            "name": "get_upgrades",
-            "signature": "get_upgrades()"
-          },
-          {
-            "name": "get_outgoing_relationships",
-            "signature": "get_outgoing_relationships(record_type, record_id)"
-          },
-          {
-            "name": "get_incoming_relationships",
-            "signature": "get_incoming_relationships(record_type, record_id)"
-          },
-          {
-            "name": "trace_record",
-            "signature": "trace_record(record_type, record_id)"
-          }
-        ],
-        "classes": []
+        "function_count": 20,
+        "class_count": 0
       },
       {
         "path": "knowledge/canonical_recorder.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_project_context",
-            "signature": "get_project_context()"
-          },
-          {
-            "name": "current_timestamp",
-            "signature": "current_timestamp()"
-          },
-          {
-            "name": "encode_json",
-            "signature": "encode_json(value)"
-          },
-          {
-            "name": "record_event",
-            "signature": "record_event(event_type, component, description, status='recorded', metadata=None)"
-          },
-          {
-            "name": "record_decision",
-            "signature": "record_decision(title, decision, reason=None, alternatives=None, status='accepted')"
-          },
-          {
-            "name": "record_bug",
-            "signature": "record_bug(component, description, cause=None, fix=None, status='open')"
-          },
-          {
-            "name": "record_test",
-            "signature": "record_test(component, test_name, command=None, expected_result=None, actual_result=None, status='unknown')"
-          },
-          {
-            "name": "record_research",
-            "signature": "record_research(name, source_type, url=None, component=None, findings=None, license=None, decision=None, notes=None)"
-          },
-          {
-            "name": "record_capability",
-            "signature": "record_capability(name, description, component=None, source=None, status='available')"
-          },
-          {
-            "name": "record_skill",
-            "signature": "record_skill(name, description, skill_version='1.0', source=None, status='available', risk_level='low', metadata=None)"
-          },
-          {
-            "name": "record_upgrade",
-            "signature": "record_upgrade(title, reason, proposed_changes, affected_components=None, risk_level='medium', test_plan=None, status='proposed', git_commit=None)"
-          },
-          {
-            "name": "link_records",
-            "signature": "link_records(source_type, source_id, relation, target_type, target_id)"
-          }
-        ],
-        "classes": []
+        "function_count": 12,
+        "class_count": 0
       },
       {
         "path": "knowledge/canonical_store.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_connection",
-            "signature": "get_connection()"
-          },
-          {
-            "name": "initialize_database",
-            "signature": "initialize_database()"
-          },
-          {
-            "name": "add_event",
-            "signature": "add_event(event_type, description, day=None, version=None, component=None, status=None, metadata=None, source_id=None)"
-          },
-          {
-            "name": "get_events",
-            "signature": "get_events(limit=None)"
-          },
-          {
-            "name": "get_event",
-            "signature": "get_event(event_id)"
-          },
-          {
-            "name": "add_relationship",
-            "signature": "add_relationship(source_type, source_id, relation, target_type, target_id)"
-          },
-          {
-            "name": "get_relationships",
-            "signature": "get_relationships(source_type, source_id)"
-          },
-          {
-            "name": "get_database_info",
-            "signature": "get_database_info()"
-          }
-        ],
-        "classes": []
+        "function_count": 8,
+        "class_count": 0
       },
       {
         "path": "knowledge/context_builder.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "simplify_event",
-            "signature": "simplify_event(event)"
-          },
-          {
-            "name": "build_ai_context",
-            "signature": "build_ai_context(recent_event_limit=20)"
-          },
-          {
-            "name": "save_ai_context",
-            "signature": "save_ai_context(recent_event_limit=20)"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "knowledge/context_repo_publisher.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "calculate_sha256",
-            "signature": "calculate_sha256(path)"
-          },
-          {
-            "name": "validate_context_repository",
-            "signature": "validate_context_repository()"
-          },
-          {
-            "name": "load_publication_manifest",
-            "signature": "load_publication_manifest()"
-          },
-          {
-            "name": "validate_artifact_allowlist",
-            "signature": "validate_artifact_allowlist()"
-          },
-          {
-            "name": "verify_context_hash_against_manifest",
-            "signature": "verify_context_hash_against_manifest()"
-          },
-          {
-            "name": "destination_is_safe",
-            "signature": "destination_is_safe()"
-          },
-          {
-            "name": "publish_to_context_repository",
-            "signature": "publish_to_context_repository()"
-          }
-        ],
-        "classes": []
+        "function_count": 13,
+        "class_count": 0
       },
       {
         "path": "knowledge/development_finalizer.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "_print_header",
-            "signature": "_print_header(dry_run)"
-          },
-          {
-            "name": "_run_command",
-            "signature": "_run_command(arguments, cwd, timeout=120)"
-          },
-          {
-            "name": "_parse_status_path",
-            "signature": "_parse_status_path(status_line)"
-          },
-          {
-            "name": "_normalize_repository_path",
-            "signature": "_normalize_repository_path(path)"
-          },
-          {
-            "name": "_contains_blocked_content",
-            "signature": "_contains_blocked_content(path)"
-          },
-          {
-            "name": "_classify_path",
-            "signature": "_classify_path(path)"
-          },
-          {
-            "name": "_get_tracked_changes",
-            "signature": "_get_tracked_changes()"
-          },
-          {
-            "name": "_get_untracked_files",
-            "signature": "_get_untracked_files()"
-          },
-          {
-            "name": "classify_repository_changes",
-            "signature": "classify_repository_changes()"
-          },
-          {
-            "name": "_compile_project",
-            "signature": "_compile_project()"
-          },
-          {
-            "name": "_check_dependencies",
-            "signature": "_check_dependencies()"
-          },
-          {
-            "name": "_increment_patch_version",
-            "signature": "_increment_patch_version(version)"
-          },
-          {
-            "name": "_verify_core_repository",
-            "signature": "_verify_core_repository()"
-          },
-          {
-            "name": "_verify_context_repository",
-            "signature": "_verify_context_repository()"
-          },
-          {
-            "name": "_refresh_knowledge_pipeline",
-            "signature": "_refresh_knowledge_pipeline()"
-          },
-          {
-            "name": "_verify_staged_core_files",
-            "signature": "_verify_staged_core_files(expected_paths)"
-          },
-          {
-            "name": "_get_context_changed_paths",
-            "signature": "_get_context_changed_paths()"
-          },
-          {
-            "name": "_commit_context_repository",
-            "signature": "_commit_context_repository(version)"
-          },
-          {
-            "name": "_verify_final_state",
-            "signature": "_verify_final_state()"
-          },
-          {
-            "name": "finalize_development",
-            "signature": "finalize_development(dry_run=False)"
-          }
-        ],
-        "classes": []
+        "function_count": 21,
+        "class_count": 0
       },
       {
         "path": "knowledge/development_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "print_sync_warnings",
-            "signature": "print_sync_warnings(sync_status)"
-          },
-          {
-            "name": "start_development",
-            "signature": "start_development()"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "knowledge/development_recorder.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_version",
-            "signature": "get_version()"
-          },
-          {
-            "name": "record_feature",
-            "signature": "record_feature(component, description, metadata=None)"
-          },
-          {
-            "name": "record_bug",
-            "signature": "record_bug(component, description, metadata=None)"
-          },
-          {
-            "name": "record_fix",
-            "signature": "record_fix(component, description, metadata=None)"
-          },
-          {
-            "name": "record_test",
-            "signature": "record_test(component, description, passed, metadata=None)"
-          },
-          {
-            "name": "record_decision",
-            "signature": "record_decision(component, description, metadata=None)"
-          }
-        ],
-        "classes": []
+        "function_count": 6,
+        "class_count": 0
       },
       {
         "path": "knowledge/external_context_exporter.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "key_is_sensitive",
-            "signature": "key_is_sensitive(key)"
-          },
-          {
-            "name": "scan_for_sensitive_keys",
-            "signature": "scan_for_sensitive_keys(value, path='root')"
-          },
-          {
-            "name": "scan_for_secret_patterns",
-            "signature": "scan_for_secret_patterns(value)"
-          },
-          {
-            "name": "security_scan",
-            "signature": "security_scan(external_context)"
-          },
-          {
-            "name": "build_repository_view",
-            "signature": "build_repository_view(internal_context)"
-          },
-          {
-            "name": "build_project_view",
-            "signature": "build_project_view(internal_context)"
-          },
-          {
-            "name": "build_architecture_view",
-            "signature": "build_architecture_view(internal_context)"
-          },
-          {
-            "name": "build_capability_view",
-            "signature": "build_capability_view(internal_context)"
-          },
-          {
-            "name": "build_skill_view",
-            "signature": "build_skill_view(internal_context)"
-          },
-          {
-            "name": "build_source_interface_view",
-            "signature": "build_source_interface_view(internal_context)"
-          },
-          {
-            "name": "build_development_view",
-            "signature": "build_development_view(internal_context)"
-          },
-          {
-            "name": "build_external_context",
-            "signature": "build_external_context()"
-          },
-          {
-            "name": "export_external_context",
-            "signature": "export_external_context()"
-          }
-        ],
-        "classes": []
+        "function_count": 13,
+        "class_count": 0
       },
       {
         "path": "knowledge/git_inspector.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "run_git_command",
-            "signature": "run_git_command(arguments)"
-          },
-          {
-            "name": "get_branch",
-            "signature": "get_branch()"
-          },
-          {
-            "name": "get_commit",
-            "signature": "get_commit()"
-          },
-          {
-            "name": "get_short_commit",
-            "signature": "get_short_commit()"
-          },
-          {
-            "name": "get_remote",
-            "signature": "get_remote()"
-          },
-          {
-            "name": "get_changed_files",
-            "signature": "get_changed_files()"
-          },
-          {
-            "name": "is_clean",
-            "signature": "is_clean()"
-          },
-          {
-            "name": "get_tracking_status",
-            "signature": "get_tracking_status()"
-          },
-          {
-            "name": "inspect_git",
-            "signature": "inspect_git()"
-          }
-        ],
-        "classes": []
+        "function_count": 9,
+        "class_count": 0
       },
       {
         "path": "knowledge/git_sync.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "fetch_remote",
-            "signature": "fetch_remote()"
-          },
-          {
-            "name": "inspect_sync_status",
-            "signature": "inspect_sync_status(fetch=True)"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "knowledge/git_writer.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "_resolve_repository_root",
-            "signature": "_resolve_repository_root(repository_root=None)"
-          },
-          {
-            "name": "_run_git",
-            "signature": "_run_git(arguments, repository_root=None)"
-          },
-          {
-            "name": "_normalize_relative_path",
-            "signature": "_normalize_relative_path(path, repository_root=None)"
-          },
-          {
-            "name": "get_branch",
-            "signature": "get_branch(repository_root=None)"
-          },
-          {
-            "name": "get_tracking_status",
-            "signature": "get_tracking_status(repository_root=None)"
-          },
-          {
-            "name": "get_changed_files",
-            "signature": "get_changed_files(repository_root=None)"
-          },
-          {
-            "name": "stage_paths",
-            "signature": "stage_paths(paths, repository_root=None)"
-          },
-          {
-            "name": "get_staged_files",
-            "signature": "get_staged_files(repository_root=None)"
-          },
-          {
-            "name": "commit",
-            "signature": "commit(message, repository_root=None)"
-          },
-          {
-            "name": "push_current_branch",
-            "signature": "push_current_branch(repository_root=None)"
-          }
-        ],
-        "classes": [
-          {
-            "name": "GitWriteError",
-            "methods": []
-          }
-        ]
+        "function_count": 10,
+        "class_count": 1
       },
       {
         "path": "knowledge/knowledge_controller.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "refresh_project_knowledge",
-            "signature": "refresh_project_knowledge()"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "knowledge/knowledge_query.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_current_version",
-            "signature": "get_current_version()"
-          },
-          {
-            "name": "get_current_day",
-            "signature": "get_current_day()"
-          },
-          {
-            "name": "get_current_architecture",
-            "signature": "get_current_architecture()"
-          },
-          {
-            "name": "get_capabilities",
-            "signature": "get_capabilities()"
-          },
-          {
-            "name": "get_known_issues",
-            "signature": "get_known_issues()"
-          },
-          {
-            "name": "get_next_tasks",
-            "signature": "get_next_tasks()"
-          },
-          {
-            "name": "get_recent_events",
-            "signature": "get_recent_events(limit=10)"
-          },
-          {
-            "name": "get_events_by_type",
-            "signature": "get_events_by_type(event_type)"
-          },
-          {
-            "name": "get_events_by_component",
-            "signature": "get_events_by_component(component)"
-          },
-          {
-            "name": "get_day_events",
-            "signature": "get_day_events(day)"
-          },
-          {
-            "name": "get_project_summary",
-            "signature": "get_project_summary()"
-          }
-        ],
-        "classes": []
+        "function_count": 11,
+        "class_count": 0
       },
       {
         "path": "knowledge/lifecycle_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_project_info",
-            "signature": "get_project_info()"
-          },
-          {
-            "name": "update_project",
-            "signature": "update_project(day=None, version=None, status=None)"
-          },
-          {
-            "name": "start_development_day",
-            "signature": "start_development_day(day, version=None)"
-          },
-          {
-            "name": "complete_development_day",
-            "signature": "complete_development_day()"
-          },
-          {
-            "name": "get_next_development_day",
-            "signature": "get_next_development_day()"
-          },
-          {
-            "name": "begin_or_resume_development",
-            "signature": "begin_or_resume_development()"
-          }
-        ],
-        "classes": []
+        "function_count": 6,
+        "class_count": 0
       },
       {
         "path": "knowledge/migrate_legacy_knowledge.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "create_source_id",
-            "signature": "create_source_id(event, line_number)"
-          },
-          {
-            "name": "determine_event_day",
-            "signature": "determine_event_day(event)"
-          },
-          {
-            "name": "migrate_events",
-            "signature": "migrate_events()"
-          },
-          {
-            "name": "migrate_legacy_knowledge",
-            "signature": "migrate_legacy_knowledge()"
-          }
-        ],
-        "classes": []
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "knowledge/project_context_builder.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "build_project_context",
-            "signature": "build_project_context()"
-          },
-          {
-            "name": "save_project_context",
-            "signature": "save_project_context()"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "knowledge/project_inspector.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "discover_python_modules",
-            "signature": "discover_python_modules(directory_name)"
-          },
-          {
-            "name": "discover_agents",
-            "signature": "discover_agents()"
-          },
-          {
-            "name": "discover_brain_modules",
-            "signature": "discover_brain_modules()"
-          },
-          {
-            "name": "discover_providers",
-            "signature": "discover_providers()"
-          },
-          {
-            "name": "discover_tools",
-            "signature": "discover_tools()"
-          },
-          {
-            "name": "inspect_project",
-            "signature": "inspect_project()"
-          }
-        ],
-        "classes": []
+        "function_count": 6,
+        "class_count": 0
       },
       {
         "path": "knowledge/project_memory.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "ensure_store",
-            "signature": "ensure_store()"
-          },
-          {
-            "name": "record_event",
-            "signature": "record_event(event_type, component, description, version=None, status=None, metadata=None)"
-          },
-          {
-            "name": "load_events",
-            "signature": "load_events()"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "knowledge/project_updates.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "save_with_timestamp",
-            "signature": "save_with_timestamp(state)"
-          },
-          {
-            "name": "add_known_issue",
-            "signature": "add_known_issue(issue)"
-          },
-          {
-            "name": "resolve_known_issue",
-            "signature": "resolve_known_issue(issue)"
-          },
-          {
-            "name": "add_capability",
-            "signature": "add_capability(capability)"
-          },
-          {
-            "name": "add_next_task",
-            "signature": "add_next_task(task)"
-          },
-          {
-            "name": "complete_next_task",
-            "signature": "complete_next_task(task)"
-          }
-        ],
-        "classes": []
+        "function_count": 6,
+        "class_count": 0
+      },
+      {
+        "path": "knowledge/public_context_schema.py",
+        "parse_success": true,
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "knowledge/publication_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "calculate_sha256",
-            "signature": "calculate_sha256(path)"
-          },
-          {
-            "name": "write_json",
-            "signature": "write_json(path, data)"
-          },
-          {
-            "name": "create_publication_package",
-            "signature": "create_publication_package()"
-          },
-          {
-            "name": "verify_publication_package",
-            "signature": "verify_publication_package()"
-          }
-        ],
-        "classes": []
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "knowledge/register_research.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "register_repository",
-            "signature": "register_repository(name, url, component, findings, license_name, decision, notes=None)"
-          },
-          {
-            "name": "register_project_research",
-            "signature": "register_project_research()"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "knowledge/session_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "start_session",
-            "signature": "start_session(day, version, objective)"
-          },
-          {
-            "name": "get_current_session",
-            "signature": "get_current_session()"
-          },
-          {
-            "name": "record_session_event",
-            "signature": "record_session_event(event_type, component, description, status=None, metadata=None)"
-          },
-          {
-            "name": "end_session",
-            "signature": "end_session(summary, status='completed')"
-          },
-          {
-            "name": "get_session_events",
-            "signature": "get_session_events(session_id)"
-          }
-        ],
-        "classes": []
+        "function_count": 5,
+        "class_count": 0
       },
       {
         "path": "knowledge/source_indexer.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "relative_path",
-            "signature": "relative_path(path)"
-          },
-          {
-            "name": "should_ignore",
-            "signature": "should_ignore(path)"
-          },
-          {
-            "name": "format_default_value",
-            "signature": "format_default_value(node)"
-          },
-          {
-            "name": "extract_arguments",
-            "signature": "extract_arguments(arguments)"
-          },
-          {
-            "name": "build_signature",
-            "signature": "build_signature(function_node)"
-          },
-          {
-            "name": "extract_imports",
-            "signature": "extract_imports(tree)"
-          },
-          {
-            "name": "inspect_python_file",
-            "signature": "inspect_python_file(path)"
-          },
-          {
-            "name": "discover_python_files",
-            "signature": "discover_python_files()"
-          },
-          {
-            "name": "build_source_index",
-            "signature": "build_source_index()"
-          },
-          {
-            "name": "save_source_index",
-            "signature": "save_source_index()"
-          },
-          {
-            "name": "find_function",
-            "signature": "find_function(function_name, index=None)"
-          }
-        ],
-        "classes": []
+        "function_count": 14,
+        "class_count": 0
       },
       {
         "path": "knowledge/state_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "ensure_state_file",
-            "signature": "ensure_state_file()"
-          },
-          {
-            "name": "load_state",
-            "signature": "load_state()"
-          },
-          {
-            "name": "save_state",
-            "signature": "save_state(state)"
-          },
-          {
-            "name": "update_section",
-            "signature": "update_section(section, value)"
-          },
-          {
-            "name": "get_section",
-            "signature": "get_section(section)"
-          }
-        ],
-        "classes": []
+        "function_count": 5,
+        "class_count": 0
       },
       {
         "path": "knowledge/state_sync.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "normalize_tools",
-            "signature": "normalize_tools(tools)"
-          },
-          {
-            "name": "synchronize_project_state",
-            "signature": "synchronize_project_state()"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
+      },
+      {
+        "path": "knowledge/test_source_security.py",
+        "parse_success": true,
+        "function_count": 20,
+        "class_count": 0
       },
       {
         "path": "main.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "handle_clarification",
-            "signature": "handle_clarification(plan)"
-          },
-          {
-            "name": "handle_unsupported",
-            "signature": "handle_unsupported(plan)"
-          },
-          {
-            "name": "run_agent",
-            "signature": "run_agent()"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "providers/__init__.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "providers/tavily_search.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "search_web",
-            "signature": "search_web(query, max_results=5)"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "publish_context.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "run_git",
-            "signature": "run_git(*arguments, check=True)"
-          },
-          {
-            "name": "get_current_branch",
-            "signature": "get_current_branch()"
-          },
-          {
-            "name": "get_remote_url",
-            "signature": "get_remote_url()"
-          },
-          {
-            "name": "validate_git_repository",
-            "signature": "validate_git_repository()"
-          },
-          {
-            "name": "parse_porcelain_paths",
-            "signature": "parse_porcelain_paths(output)"
-          },
-          {
-            "name": "validate_working_tree_changes",
-            "signature": "validate_working_tree_changes()"
-          },
-          {
-            "name": "verify_destination_files",
-            "signature": "verify_destination_files()"
-          },
-          {
-            "name": "stage_allowlisted_artifacts",
-            "signature": "stage_allowlisted_artifacts()"
-          },
-          {
-            "name": "get_staged_paths",
-            "signature": "get_staged_paths()"
-          },
-          {
-            "name": "verify_staged_paths",
-            "signature": "verify_staged_paths()"
-          },
-          {
-            "name": "verify_artifact_hashes",
-            "signature": "verify_artifact_hashes()"
-          },
-          {
-            "name": "commit_if_needed",
-            "signature": "commit_if_needed()"
-          },
-          {
-            "name": "push_publication",
-            "signature": "push_publication()"
-          },
-          {
-            "name": "publish_context_to_git",
-            "signature": "publish_context_to_git()"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 15,
+        "class_count": 0
       },
       {
         "path": "refresh_knowledge.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "skills/approval_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "find_skill",
-            "signature": "find_skill(skill_name)"
-          },
-          {
-            "name": "display_skill_for_approval",
-            "signature": "display_skill_for_approval(skill)"
-          },
-          {
-            "name": "approve_skill",
-            "signature": "approve_skill(skill_name)"
-          },
-          {
-            "name": "request_human_approval",
-            "signature": "request_human_approval(skill_name)"
-          }
-        ],
-        "classes": []
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "skills/argument_validator.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "validate_url",
-            "signature": "validate_url(value)"
-          },
-          {
-            "name": "validate_open_website",
-            "signature": "validate_open_website(arguments)"
-          },
-          {
-            "name": "validate_capability_arguments",
-            "signature": "validate_capability_arguments(capability, arguments)"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "skills/capability_audit.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "is_sensitive_key",
-            "signature": "is_sensitive_key(key)"
-          },
-          {
-            "name": "redact_value",
-            "signature": "redact_value(value)"
-          },
-          {
-            "name": "sanitize_arguments",
-            "signature": "sanitize_arguments(arguments)"
-          },
-          {
-            "name": "record_capability_attempt",
-            "signature": "record_capability_attempt(skill_name, capability, executed, reason, arguments=None, risk=None, status=None)"
-          }
-        ],
-        "classes": []
+        "function_count": 4,
+        "class_count": 0
       },
       {
         "path": "skills/capability_broker.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_known_permissions",
-            "signature": "get_known_permissions()"
-          },
-          {
-            "name": "is_known_permission",
-            "signature": "is_known_permission(permission)"
-          },
-          {
-            "name": "get_capabilities_for_permission",
-            "signature": "get_capabilities_for_permission(permission)"
-          },
-          {
-            "name": "permission_allows_capability",
-            "signature": "permission_allows_capability(permission, capability)"
-          },
-          {
-            "name": "get_broker_summary",
-            "signature": "get_broker_summary()"
-          },
-          {
-            "name": "authorize_capability_request",
-            "signature": "authorize_capability_request(skill_name, declared_permissions, capability)"
-          },
-          {
-            "name": "get_registered_capability",
-            "signature": "get_registered_capability(capability)"
-          },
-          {
-            "name": "request_capability",
-            "signature": "request_capability(skill_name, declared_permissions, capability, arguments=None)"
-          }
-        ],
-        "classes": []
+        "function_count": 9,
+        "class_count": 0
       },
       {
         "path": "skills/capability_protocol.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "create_capability_request",
-            "signature": "create_capability_request(capability, arguments=None)"
-          },
-          {
-            "name": "validate_capability_request",
-            "signature": "validate_capability_request(message)"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 3
       },
       {
         "path": "skills/execution_gate.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "build_audited_result",
-            "signature": "build_audited_result(executed, skill_name, capability, reason, arguments=None, risk=None, status=None, extra=None)"
-          },
-          {
-            "name": "resolve_trusted_skill",
-            "signature": "resolve_trusted_skill(skill_name)"
-          },
-          {
-            "name": "execute_skill_capability",
-            "signature": "execute_skill_capability(skill_name, capability, arguments=None)"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "skills/installation_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "find_skill",
-            "signature": "find_skill(skill_name)"
-          },
-          {
-            "name": "install_skill",
-            "signature": "install_skill(skill_name)"
-          },
-          {
-            "name": "print_installation_result",
-            "signature": "print_installation_result(result)"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "skills/installed/browser_skill/skill.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "run",
-            "signature": "run()"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "skills/installed/hello_skill/skill.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "run",
-            "signature": "run()"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "skills/runtime_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "find_canonical_skill",
-            "signature": "find_canonical_skill(skill_name)"
-          },
-          {
-            "name": "get_installed_skill_directory",
-            "signature": "get_installed_skill_directory(skill_name)"
-          },
-          {
-            "name": "check_activation_eligibility",
-            "signature": "check_activation_eligibility(skill_name)"
-          },
-          {
-            "name": "activate_skill",
-            "signature": "activate_skill(skill_name)"
-          },
-          {
-            "name": "is_skill_active",
-            "signature": "is_skill_active(skill_name)"
-          },
-          {
-            "name": "get_active_skill",
-            "signature": "get_active_skill(skill_name)"
-          },
-          {
-            "name": "get_active_skills",
-            "signature": "get_active_skills()"
-          },
-          {
-            "name": "deactivate_skill",
-            "signature": "deactivate_skill(skill_name)"
-          },
-          {
-            "name": "invoke_skill",
-            "signature": "invoke_skill(skill_name, timeout=10)"
-          }
-        ],
-        "classes": []
+        "function_count": 10,
+        "class_count": 0
       },
       {
         "path": "skills/security_inspector.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "get_call_name",
-            "signature": "get_call_name(node)"
-          },
-          {
-            "name": "inspect_python_file",
-            "signature": "inspect_python_file(file_path)"
-          },
-          {
-            "name": "inspect_skill_security",
-            "signature": "inspect_skill_security(skill_directory, manifest)"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "skills/skill_intake.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "intake_skill",
-            "signature": "intake_skill(skill_directory)"
-          },
-          {
-            "name": "print_intake_result",
-            "signature": "print_intake_result(result)"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "skills/skill_manager.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "initialize_skill_system",
-            "signature": "initialize_skill_system()"
-          },
-          {
-            "name": "load_manifest",
-            "signature": "load_manifest(skill_directory)"
-          },
-          {
-            "name": "validate_manifest",
-            "signature": "validate_manifest(manifest)"
-          },
-          {
-            "name": "inspect_skill",
-            "signature": "inspect_skill(skill_directory)"
-          },
-          {
-            "name": "register_skill",
-            "signature": "register_skill(skill_directory)"
-          },
-          {
-            "name": "discover_workspace_skills",
-            "signature": "discover_workspace_skills()"
-          }
-        ],
-        "classes": []
+        "function_count": 6,
+        "class_count": 0
       },
       {
         "path": "skills/skill_worker.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "execute_skill",
-            "signature": "execute_skill(entrypoint_path)"
-          },
-          {
-            "name": "main",
-            "signature": "main()"
-          }
-        ],
-        "classes": []
+        "function_count": 2,
+        "class_count": 0
       },
       {
         "path": "skills/test_runner.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "run_skill_test",
-            "signature": "run_skill_test(skill_directory, timeout=DEFAULT_TIMEOUT_SECONDS)"
-          },
-          {
-            "name": "print_test_result",
-            "signature": "print_test_result(result)"
-          },
-          {
-            "name": "test_and_record_skill",
-            "signature": "test_and_record_skill(skill_directory, timeout=DEFAULT_TIMEOUT_SECONDS)"
-          }
-        ],
-        "classes": []
+        "function_count": 3,
+        "class_count": 0
       },
       {
         "path": "skills/workspace/browser_skill/skill.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "run",
-            "signature": "run()"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "skills/workspace/hello_skill/skill.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "run",
-            "signature": "run()"
-          }
-        ],
-        "classes": []
+        "function_count": 1,
+        "class_count": 0
       },
       {
         "path": "start_day_10.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_app_launch.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_apps.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_canonical_recorder.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_context_builder.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_development_recorder.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_git_inspector.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_git_sync.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_knowledge_query.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_llm.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_memory.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_project_inspector.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_session_manager.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_skill_registration.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_state_sync.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "test_tavily.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "tools/__init__.py",
         "parse_success": true,
-        "functions": [],
-        "classes": []
+        "function_count": 0,
+        "class_count": 0
       },
       {
         "path": "tools/system_tools.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "open_youtube",
-            "signature": "open_youtube()"
-          },
-          {
-            "name": "open_google",
-            "signature": "open_google()"
-          },
-          {
-            "name": "open_calculator",
-            "signature": "open_calculator()"
-          },
-          {
-            "name": "_open_calculator",
-            "signature": "_open_calculator()"
-          },
-          {
-            "name": "open_website",
-            "signature": "open_website(url)"
-          },
-          {
-            "name": "resolve_website",
-            "signature": "resolve_website(target)"
-          },
-          {
-            "name": "launch_application",
-            "signature": "launch_application(launch_type, launch_target)"
-          },
-          {
-            "name": "_launch_application",
-            "signature": "_launch_application(launch_type, launch_target)"
-          },
-          {
-            "name": "resolve_application",
-            "signature": "resolve_application(target)"
-          }
-        ],
-        "classes": []
+        "function_count": 9,
+        "class_count": 0
       },
       {
         "path": "tools/tool_registry.py",
         "parse_success": true,
-        "functions": [
-          {
-            "name": "_document_workflow_requires_runtime",
-            "signature": "_document_workflow_requires_runtime()"
-          },
-          {
-            "name": "get_tool_metadata",
-            "signature": "get_tool_metadata(tool_name)"
-          },
-          {
-            "name": "get_planner_tool_catalog",
-            "signature": "get_planner_tool_catalog()"
-          },
-          {
-            "name": "validate_tool_arguments",
-            "signature": "validate_tool_arguments(tool_name, arguments)"
-          },
-          {
-            "name": "execute_tool",
-            "signature": "execute_tool(tool_name, arguments=None)"
-          }
-        ],
-        "classes": []
+        "function_count": 5,
+        "class_count": 0
       }
     ]
   },
   "development": {
-    "summary": {
-      "events": 19,
-      "decisions": 3,
-      "bugs": 0,
-      "tests": 5,
-      "research_sources": 7,
-      "skills": 2,
-      "capabilities": 2,
-      "upgrades": 0,
-      "relationships": 11
-    },
-    "decisions": [
-      {
-        "id": 1,
-        "timestamp": "2026-09-24T16:32:19.687200+05:30",
-        "day": 11,
-        "version": "0.011",
-        "title": "Canonical knowledge authority",
-        "decision": "Use SQLite as the structured canonical knowledge layer while retaining JSONL as an append-only audit history.",
-        "reason": "The project needs complete point-to-point traceability without depending on AI conversation memory.",
-        "alternatives": "[\"JSON files only\", \"Conversation memory\"]",
-        "status": "accepted"
-      },
-      {
-        "id": 2,
-        "timestamp": "2026-09-24T16:34:25.172909+05:30",
-        "day": 11,
-        "version": "0.011",
-        "title": "Provider-independent extensible agent architecture",
-        "decision": "Build the AI Agent as an independent platform with modular device agents, skills, memory, orchestration and controlled self-upgrading. External frameworks may be integrated or adapted without becoming the permanent source of truth.",
-        "reason": "The agent must continue functioning if individual AI providers, subscriptions, frameworks or external services change.",
-        "alternatives": "[\"Build directly on one external agent framework\", \"Depend on one hosted AI provider\", \"Implement every subsystem from scratch\"]",
-        "status": "accepted"
-      },
-      {
-        "id": 3,
-        "timestamp": "2026-09-25T18:38:18.066286+05:30",
-        "day": 11,
-        "version": "0.011",
-        "title": "Canonical knowledge authority",
-        "decision": "Use SQLite as the structured canonical knowledge layer while retaining JSONL as an append-only audit history.",
-        "reason": "The project needs complete point-to-point traceability without depending on AI conversation memory.",
-        "alternatives": "[\"JSON files only\", \"Conversation memory\"]",
-        "status": "accepted"
-      }
-    ],
-    "bugs": [],
-    "tests": [
-      {
-        "id": 1,
-        "timestamp": "2026-09-24T16:32:19.728017+05:30",
-        "day": 11,
-        "version": "0.011",
-        "component": "canonical_recorder",
-        "test_name": "Canonical recorder integration test",
-        "command": "python test_canonical_recorder.py",
-        "expected_result": "Decision, capability, test and relationships are stored successfully.",
-        "actual_result": "passed",
-        "status": "passed"
-      },
-      {
-        "id": 2,
-        "timestamp": "2026-09-24T17:11:49.908058+05:30",
-        "day": 11,
-        "version": "0.011",
-        "component": "skill_system",
-        "test_name": "Skill test: hello_skill 1.0.0",
-        "command": "Controlled test runner for hello_skill",
-        "expected_result": "Skill passes validation, security inspection and controlled execution test.",
-        "actual_result": "passed",
-        "status": "passed"
-      },
-      {
-        "id": 3,
-        "timestamp": "2026-09-25T17:01:47.208215+05:30",
-        "day": 11,
-        "version": "0.011",
-        "component": "skill_system",
-        "test_name": "Skill test: browser_skill 1.0.0",
-        "command": "Controlled test runner for browser_skill",
-        "expected_result": "Skill passes validation, security inspection and controlled execution test.",
-        "actual_result": "passed",
-        "status": "passed"
-      },
-      {
-        "id": 4,
-        "timestamp": "2026-09-25T18:38:18.148043+05:30",
-        "day": 11,
-        "version": "0.011",
-        "component": "canonical_recorder",
-        "test_name": "Canonical recorder integration test",
-        "command": "python test_canonical_recorder.py",
-        "expected_result": "Decision, capability, test and relationships are stored successfully.",
-        "actual_result": "passed",
-        "status": "passed"
-      },
-      {
-        "id": 5,
-        "timestamp": "2026-09-25T18:40:38.986900+05:30",
-        "day": 11,
-        "version": "0.011",
-        "component": "skill_system",
-        "test_name": "Skill test: hello_skill 1.0.0",
-        "command": "Controlled test runner for hello_skill",
-        "expected_result": "Skill passes validation, security inspection and controlled execution test.",
-        "actual_result": "passed",
-        "status": "passed"
-      }
-    ],
-    "research_sources": [
-      {
-        "id": 1,
-        "timestamp": "2026-09-24T16:34:25.001919+05:30",
-        "name": "Microsoft UFO / UFO3",
-        "source_type": "github_repository",
-        "url": "https://github.com/microsoft/UFO",
-        "component": "device_orchestration",
-        "findings": "Reference architecture for Windows-focused GUI agents and multi-device agent orchestration. Relevant patterns include separating high-level reasoning/orchestration from device-level execution.",
-        "license": "MIT",
-        "decision": "ADAPT",
-        "notes": "Study for Windows device agents, orchestration and future multi-device architecture."
-      },
-      {
-        "id": 2,
-        "timestamp": "2026-09-24T16:34:25.035550+05:30",
-        "name": "Interpreter Workstation",
-        "source_type": "github_repository",
-        "url": "https://github.com/openinterpreter/interpreter-workstation",
-        "component": "local_agent_workspace",
-        "findings": "Provider-configurable local AI workspace with permission boundaries for files and applications. Supports local or cloud model approaches.",
-        "license": "Apache-2.0",
-        "decision": "ADAPT",
-        "notes": "Useful reference for provider independence, computer permissions and local execution."
-      },
-      {
-        "id": 3,
-        "timestamp": "2026-09-24T16:34:25.055332+05:30",
-        "name": "Browser Use",
-        "source_type": "github_repository",
-        "url": "https://github.com/browser-use/browser-use",
-        "component": "browser_agent",
-        "findings": "Python browser automation framework designed for AI agents. Relevant to browser execution, action structures and controlled browser tooling.",
-        "license": "MIT",
-        "decision": "ADAPT",
-        "notes": "Candidate reference or future integration for the Browser Agent."
-      },
-      {
-        "id": 4,
-        "timestamp": "2026-09-24T16:34:25.076619+05:30",
-        "name": "Mem0",
-        "source_type": "github_repository",
-        "url": "https://github.com/mem0ai/mem0",
-        "component": "personal_memory",
-        "findings": "Long-term memory system for AI agents with persistent memory and integrations with agent frameworks.",
-        "license": "Apache-2.0",
-        "decision": "REFERENCE",
-        "notes": "Study later when personal semantic memory is separated from development/canonical knowledge."
-      },
-      {
-        "id": 5,
-        "timestamp": "2026-09-24T16:34:25.095957+05:30",
-        "name": "LangGraph",
-        "source_type": "github_repository",
-        "url": "https://github.com/langchain-ai/langgraph",
-        "component": "durable_execution",
-        "findings": "Framework for stateful multi-actor LLM applications. Relevant to persistent workflows, checkpointing and recoverable execution.",
-        "license": "MIT",
-        "decision": "REFERENCE",
-        "notes": "Study durable execution patterns before building our own long-running workflow engine."
-      },
-      {
-        "id": 6,
-        "timestamp": "2026-09-24T16:34:25.119080+05:30",
-        "name": "Microsoft Agent Framework",
-        "source_type": "github_repository",
-        "url": "https://github.com/microsoft/agent-framework",
-        "component": "agent_orchestration",
-        "findings": "Agent framework providing core abstractions for building AI agents. Useful reference for modern agent orchestration and provider integration.",
-        "license": "MIT",
-        "decision": "REFERENCE",
-        "notes": "Evaluate patterns rather than making the project dependent on the framework."
-      },
-      {
-        "id": 7,
-        "timestamp": "2026-09-24T16:34:25.137093+05:30",
-        "name": "Anthropic Agent Skills",
-        "source_type": "github_repository",
-        "url": "https://github.com/anthropics/skills",
-        "component": "skill_system",
-        "findings": "Skills are self-contained packages centered on SKILL.md and can include scripts, references, examples and assets. Skills provide repeatable specialized workflows and procedural knowledge.",
-        "license": "Mixed: many skills Apache-2.0; some document skills source-available",
-        "decision": "ADAPT",
-        "notes": "Strong reference for our provider-independent Skill Manager. Do not assume every individual skill has the same license."
-      }
-    ],
-    "upgrades": []
+    "decisions_count": 3,
+    "bugs_count": 0,
+    "tests_count": 5,
+    "research_sources_count": 7,
+    "upgrades_count": 0
   },
-  "skills": [
-    {
-      "name": "browser_skill",
-      "description": "Test skill for requesting controlled browser capabilities through the AI Agent capability broker.",
-      "skill_version": null,
-      "status": "installed",
-      "risk_level": "low"
-    },
-    {
-      "name": "hello_skill",
-      "description": "A harmless test skill used to verify the AI Agent skill architecture.",
-      "skill_version": null,
-      "status": "installed",
-      "risk_level": "low"
-    }
-  ],
+  "skills": [],
   "capabilities": [
     {
-      "name": "canonical_project_knowledge",
-      "description": "Persist and query structured project knowledge across development sessions.",
-      "component": "knowledge",
-      "status": "available"
+      "name": "export_test_document"
     },
     {
-      "name": "skill:hello_skill",
-      "description": "A harmless test skill used to verify the AI Agent skill architecture.",
-      "component": "skill_system",
-      "status": "registered"
+      "name": "export_verified_report"
+    },
+    {
+      "name": "launch_application"
+    },
+    {
+      "name": "open_calculator"
+    },
+    {
+      "name": "open_google"
+    },
+    {
+      "name": "open_test_document"
+    },
+    {
+      "name": "open_website"
+    },
+    {
+      "name": "open_youtube"
+    },
+    {
+      "name": "research_and_save_report"
+    },
+    {
+      "name": "research_sources"
+    },
+    {
+      "name": "resolve_application"
+    },
+    {
+      "name": "resolve_website"
+    },
+    {
+      "name": "set_value"
+    },
+    {
+      "name": "verify_test_file"
+    },
+    {
+      "name": "write_test_introduction"
     }
   ]
 }
